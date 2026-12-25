@@ -1,0 +1,157 @@
+[Event "Italian Game Chapter 1 - Main Plan vs Bc5"]
+[Site "Beginner study notes - punish deviations"]
+[Date "2026.12.25"]
+[Round "1"]
+[White "White - Italian player"]
+[Black "Black - main defence"]
+[Result "*"]
+[ECO "C50"]
+[Opening "Italian Game, Giuoco Piano"]
+
+1. e4 {Claim the centre and open queen/bishop lines. Your whole plan: Bc4 against f7, castle, c3/d3, Re1, then d4 break.} e5 {Black mirrors and claims the centre.} 2. Nf3 {Develop, attack e5, prepare Bc4 and castling.} Nc6 {Defend e5 and control d4.} 3. Bc4 {Italian bishop: attack f7, weakest square defended only by the king; control d5.} Bc5 {Black mirrors, attacks f2, controls d4.} 4. c3 {Prepare d4 and give Bc4 a retreat on c2. Do not rush d4 before castling unless Black is greedy, see Greco chapter.} Nf6 {Develop and attack e4.} 5. d3 {Quiet Pianissimo: support e4, open Bc1, delay d4 until pieces are ready.} d6 {Support e5, open Bc8, keep centre solid.} 6. O-O {King safe, rook f1 defends f2 and goes to e1 next.} a6 {Stop Bb5, prepare Ba7 retreat and b5 expansion.} 7. a4 {Stop b5, gain queenside space, give bishop a2 retreat.} Ba7 {Bishop safe on a7-g1 diagonal, still eyes f2 and discourages d4.} 8. Re1 {Support e4 and prepare d4 break; rook ready if centre opens.} O-O {Black castles; rook f8 now defends f7.} 9. h3 {Stop Bg4 pin and Ng4 jumps; give king air.} Ne7 {Knight reroutes to g6, supports e5/d5, frees c-pawn for c6.} 10. d4 {Main break now you are developed: pawn attacks e5 and Bc5/Ba7 diagonal ideas, opens Re1 and bishops.} Ng6 {Support e5, eye f4/h4, keep tension.} 11. Nbd2 {Develop last minor piece, support e4, route Nf1-g3 toward kingside.} c6 {Prepare d5 counter-break and control d5/b5. Your next plan: Nf1-g3, Bb3 keep f7 diagonal, Qd2, pressure e5/d6. Black plan: Re8, h6, Be6 challenge bishop, d5 break. Punish rule: if Black grabs material or opens centre early, switch to trap chapters.} *
+
+[Event "Italian Game Chapter 2 - If Black Deviates on Move 2"]
+[Site "Beginner study notes - punish deviations"]
+[Date "2026.12.25"]
+[Round "2"]
+[White "White - Italian player"]
+[Black "Black - deviation"]
+[Result "*"]
+[ECO "C42"]
+[Opening "Italian Game deviations, Petrov Philidor Latvian Elephant"]
+
+1. e4 {Claim the centre.} e5 {Black mirrors.} 2. Nf3 {Attack e5 and prepare Bc4.} Nf6 {Petrov Defense: Black counterattacks e4 instead of defending e5. Punish by taking e5, then attacking e4 pawn structure with d4 and c4.}
+(2... d6 {Philidor Defense: passive, supports e5 but blocks Bf8. Punish with immediate d4 and fast development.} 3. d4 {Break centre before Black develops; attack e5.} exd4 {Capture and open e-file.} 4. Nxd4 {Centralise knight, attack b5/c6/e6/f5.} Nf6 {Develop and attack e4.} 5. Nc3 {Defend e4, develop, control d5.} Be7 {Develop and prepare O-O; bishop is passive behind d6 pawn.} 6. Bf4 {Develop with pressure on d6/c7 diagonal; target the weak d6 pawn.} O-O {Castle behind passive structure.} 7. Qd2 {Connect rooks, eye h6/a5, prepare O-O-O.} c6 {Support d5 break and control d5/b5.} 8. O-O-O {Castle queenside, rook d1 pressures d6; opposite castling pawn race.} b5 {Expand queenside against White king.} 9. f3 {Support e4, stop Ng4, prepare g4 storm. Lesson: Philidor is solid but cramped; take space, castle long, attack d6 and kingside.})
+(2... f5 {Latvian Gambit: Black sacrifices pawn to attack e4 and open lines. Punish by taking e5, playing d4, and developing with tempo against Qg6.} 3. Nxe5 {Take the pawn and attack f7/d7 ideas; knight is strong in centre.} Qf6 {Queen attacks Ne5 and f2 area, trying to win pawn back with tempo.} 4. d4 {Build centre, support Ne5, open Bc1/Qd1 lines.} d6 {Attack Ne5 and open Bc8.} 5. Nc4 {Retreat knight to c4, eyeing e5/d6/b6 and keeping material.} fxe4 {Capture e4 and open f-file for Black, but White develops fast.} 6. Nc3 {Develop, attack e4/d5, prepare f3 break.} Qg6 {Queen attacks g2/e4 and eyes kingside.} 7. f3 {Break against e4 pawn and open lines while Black queen is exposed.} exf3 {Capture and open e-file/g-file ideas.} 8. Qxf3 {Recapture with queen, attack f7/b7 diagonals and gain tempo.} Nf6 {Develop and attack d5/e4 squares.} 9. Bd3 {Develop bishop attacking Qg6 along diagonal; Black queen must move again. Lesson: Latvian gives White development and central pawns if you stay calm and chase the queen.})
+(2... d5 {Elephant Gambit: Black counterattacks centre immediately. Punish by capturing, then Qe2 pins/attacks e4 pawn.} 3. exd5 {Capture and open e-file/bishop diagonals.} e4 {Push pawn, attack Nf3 and gain space, but pawn becomes target.} 4. Qe2 {Key move: queen attacks e4 pawn along e-file and stops Black castling comfortably.} Nf6 {Develop and defend e4 area, attack d5 pawn.} 5. d3 {Attack e4 pawn and open Bc1; challenge Black centre.} Qxd5 {Recapture d5 with queen, centralise her but expose her to tempi.} 6. Nbd2 {Develop, attack e4, support Nf3 ideas.} Be7 {Develop and prepare O-O.} 7. dxe4 {Capture e4 pawn and attack Qd5 with tempo.} Qe6 {Queen retreats, attacks e4 pawn.} 8. Qb5+ {Check with tempo, attack b7/e8 diagonal and force Black to block. Lesson: Elephant pawn on e4 looks scary but Qe2 and d3 win it back with development.})
+3. Nxe5 {Take e5 pawn; if Black grabs e4 later, d4/c4 will attack the knight and centre.} d6 {Attack Ne5 and open Bc8; standard Petrov move.}
+(3... Nc6 {Stafford Gambit trap: Black offers knight to open lines against f2. Punish by capturing, playing d3, and NOT Bg5 greedily.} 4. Nxc6 {Capture and damage Black structure.} dxc6 {Recapture opens Bc8 diagonal and d-file for Black attack.} 5. d3 {Support e4, open Bc1, stop Bc5 mate ideas by controlling e4/f2 area.} Bc5 {Bishop attacks f2, the Stafford target.} 6. Bg5 {Warning move: pinning looks natural but walks into mate trap. Safer is Be2, Nc3, c3 and castle.} Nxe4 {Key trap: knight captures e4, attacking Bg5 and f2; if dxe4, Bxf2 ideas follow.} 7. Bxd8 {Greedy capture of queen loses by force.} Bxf2+ {Bishop sacrifice check, drag king out.} 8. Ke2 {King forced forward, escape squares blocked by own pieces.} Bg4# {Checkmate. Lesson: against Stafford, develop calmly, play c3/Be2/Nc3, castle, and keep f2 defended. Do not grab Qd8.})
+4. Nf3 {Retreat knight, control d4/e5, prepare d4 break.} Nxe4 {Black grabs e4 pawn; knight is exposed in centre.} 5. d4 {Attack centre, open Bc1/Qd1, prepare Bd3 against Ne4.} d5 {Support Ne4 and gain central space; pawn becomes target for c4.} 6. Bd3 {Develop bishop attacking Ne4 and h7 diagonal.} Nc6 {Develop and attack d4/e5 squares.} 7. O-O {Castle and prepare c4 break against d5.} Be7 {Develop and prepare O-O.} 8. c4 {Key break: attack d5 pawn and open lines while Black knight on e4 is exposed.} Nb4 {Knight attacks Bd3 and c2/a2 squares, trying to trade attacker.} 9. Be2 {Retreat bishop, keep pressure on d5/e4 area.} O-O {Black castles. Lesson: Petrov is solid; punish passive play with d4, Bd3, c4 and pressure on d5, not with early sacrifices.} *
+
+[Event "Italian Game Chapter 3 - If Black Deviates on Move 3"]
+[Site "Beginner study notes - punish deviations"]
+[Date "2026.12.25"]
+[Round "3"]
+[White "White - Italian player"]
+[Black "Black - deviation"]
+[Result "*"]
+[ECO "C50"]
+[Opening "Italian Game, Black third move deviations"]
+
+1. e4 {Claim centre.} e5 {Black mirrors.} 2. Nf3 {Attack e5, prepare Bc4.} Nc6 {Defend e5, control d4.} 3. Bc4 {Attack f7, control d5, prepare castle.} Bc5 {Main move: mirror, attack f2, control d4. Deviations below are punished by centre breaks and fast castling.}
+(3... Be7 {Hungarian Defense: solid but passive, bishop does not attack f2. Punish with quiet Pianissimo and d4 when ready.} 4. d3 {Support e4, open Bc1, prepare c3/Re1.} Nf6 {Develop and attack e4.} 5. O-O {Castle, rook defends f2.} O-O {Black castles; f7 defended by rook.} 6. c3 {Prepare d4 and give Bc4 retreat c2.} d6 {Support e5, open Bc8.} 7. Re1 {Support e4, prepare d4 break.} a6 {Stop Bb5, prepare b5.} 8. a4 {Stop b5, gain space. Plan: Nbd2-f1-g3, Bb3, d4. Black bishop e7 is less active than Bc5, so your centre break is easier.})
+(3... d6 {Paris Defense: passive, supports e5 but blocks Bf8. Punish with immediate d4.} 4. d4 {Break centre, attack e5, open lines before Black develops.} exd4 {Capture and open e-file.} 5. Nxd4 {Centralise knight, attack b5/c6/e6/f5.} Nf6 {Develop and attack e4.} 6. Nc3 {Defend e4, develop, control d5.} Be7 {Develop and prepare O-O.} 7. O-O {Castle, prepare Re1 pressure.} O-O {Black castles.} 8. Re1 {Support e4, pressure e-file, prepare Bf4/Qd2 attack on d6. Lesson: passive d6 lets you take centre and develop with tempo.})
+(3... g6 {Fianchetto idea: prepare Bg7 long diagonal. Punish with d4 before Black castles.} 4. d4 {Break centre, attack e5, open lines.} exd4 {Capture and open e-file.} 5. Nxd4 {Centralise knight.} Bg7 {Complete fianchetto; bishop attacks d4/b2.} 6. Nc3 {Defend e4, develop, control d5, support Nd4.} d6 {Support e5 ideas, open Bc8.} 7. Be3 {Develop, support Nd4, eye a7/c5.} Nf6 {Develop and attack e4.} 8. Qd2 {Connect rooks, eye h6 for Bh6 trade of Bg7.} O-O {Castle behind fianchetto.} 9. f3 {Support e4, stop Ng4, prepare g4/Bh6 attack. Lesson: trade Bg7 with Bh6 or break centre before it dominates diagonal.})
+(3... f5 {Rousseau Gambit: Black offers pawn to open lines. Punish by declining with d3 and developing; do not open your king.} 4. d3 {Decline, support e4, open Bc1; keep centre closed.} Nf6 {Develop and attack e4.} 5. Nc3 {Defend e4, develop, control d5.} d6 {Support e5, open Bc8.} 6. Bg5 {Pin Nf6 to queen and pressure kingside.} Be7 {Break pin and prepare O-O.} 7. Qd2 {Connect rooks, eye h6/a5, prepare O-O-O or O-O depending on Black pawn pushes. Lesson: against gambits, develop, castle, take material only when king is safe.})
+(3... d5 {Central counter: Black blocks Bc4 diagonal and attacks e4. Punish by capturing with bishop and developing with tempo.} 4. Bxd5 {Capture pawn, attack Nc6/f7 diagonal ideas, gain central pawn.} Nf6 {Develop, attack Bd5/e4.} 5. Nc3 {Defend e4, attack d5 square, develop.} Bb4 {Pin Nc3 and pressure e4.} 6. d3 {Support e4, open Bc1, stop pin tactics.} Nxd5 {Capture bishop and centralise knight.} 7. exd5 {Recapture, attack Nc6, open e-file/Bc1 diagonal, gain space.} O-O {Black castles. Plan: O-O, Re1, Bg5/Qd2, pressure e5/d6; your d5 pawn cramps Black.})
+4. c3 {Main plan: prepare d4, Bc4 retreat c2.} Nf6 {Attack e4.} 5. d3 {Support e4, open Bc1, delay d4 until castled.} d6 {Support e5, open Bc8.} 6. O-O {King safe, prepare Re1/d4.} a6 {Stop Bb5, prepare Ba7/b5.} 7. a4 {Stop b5.} Ba7 {Bishop safe, still eyes f2.} 8. Re1 {Support e4, prepare d4. If Black deviates from this, use trap chapters: Evans b4, Greco d4, Belloni Qa4, Nd5 trick.} O-O {Black castles; f7 defended. Play d4 break next when Nbd2/h3 ready.} *
+
+[Event "Italian Game Chapter 4 - Shilling Trap Punish Nd4"]
+[Site "Beginner study notes - punish deviations"]
+[Date "2026.12.25"]
+[Round "4"]
+[White "White - Italian player"]
+[Black "Black - trap setter"]
+[Result "*"]
+[ECO "C50"]
+[Opening "Italian Game, Blackburne Shilling Gambit"]
+
+1. e4 {Claim centre.} e5 {Black mirrors.} 2. Nf3 {Attack e5; knight defends g5/h4/d4 squares near king.} Nc6 {Defend e5.} 3. Bc4 {Attack f7.} Nd4 {Shilling Gambit trap: offer e5 pawn, knight attacks f3/c2 and prepares Nf3 mate pattern if White grabs pawn.} 4. Nxd4 {Correct punish: capture trap knight, do not take e5 pawn. Remove attacker and keep king defenders.}
+(4. Nxe5 {Greedy mistake: take free pawn but remove Nf3 defender from king. This is the trap.} Qg5 {Attack Ne5 and g2 pawn at same time; White cannot defend both.} 5. Nxf7 {Counterattack fork queen/rook, but ignore mate threat around king.} Qxg2 {Capture g2, attack Rh1, break king shelter.} 6. Rf1 {Defend f2, but block king escape f1.} Qxe4+ {Capture e4 with check, force Be2 block.} 7. Be2 {Block check, but bishop smothers Ke1 escape.} Nf3# {Checkmate: knight covers d2/e1, own pieces block king. Lesson: never grab e5 after Nd4; play Nxd4.})
+4... exd4 {Recapture opens e-file; pawn on d4 becomes target.} 5. O-O {Castle to safety, prepare Re1/c3 attack on d4 pawn.} d6 {Support centre, open Bc8, defend e5 ideas.} 6. c3 {Attack d4 pawn and open Qd1/Bc1 lines; if dxc3, Nxc3 develops with tempo.} dxc3 {Capture and open c-file/diagonal ideas.} 7. Nxc3 {Recapture and develop, control d5/e4; White is ahead in development and Black trap failed.} Nf6 {Develop and attack e4.} 8. d3 {Support e4, open Bc1, prepare Bg5/Re1 pressure. Plan: Re1, Bg5, Qd2, pressure d6/e5.} *
+
+[Event "Italian Game Chapter 5 - Two Knights Fried Liver and Traxler"]
+[Site "Beginner study notes - punish deviations"]
+[Date "2026.12.25"]
+[Round "5"]
+[White "White - Italian player"]
+[Black "Black - Two Knights defender"]
+[Result "*"]
+[ECO "C57"]
+[Opening "Italian Game, Two Knights Defense"]
+
+1. e4 {Claim centre.} e5 {Black mirrors.} 2. Nf3 {Attack e5.} Nc6 {Defend e5.} 3. Bc4 {Attack f7.} Nf6 {Two Knights: counterattack e4 instead of Bc5. Punish with Ng5 double attack on f7, or quiet d3 if you prefer safe.} 4. Ng5 {Double-attack f7 with Bc4; threat Nxf7 fork queen/rook.}
+(4. d3 {Safe punish: support e4, avoid Ng5 tactics, transpose to Pianissimo structure.} Bc5 {Develop bishop, attack f2.} 5. c3 {Prepare d4, Bc4 retreat c2.} O-O {Castle, defend f7 with rook.} 6. O-O {Castle, prepare Re1/d4.} d6 {Support e5, open Bc8. Plan same as main: Re1, Nbd2-f1-g3, Bb3, d4 break.})
+4... d5 {Best defence: block Bc4 diagonal to f7 and attack e4.}
+(4... Bc5 {Traxler Counterattack: ignore f7, counterattack f2 with bishop sacrifice. Punish carefully, do not grab rook greedily without calculating king safety.} 5. Nxf7 {Take pawn and fork queen/rook, but walk into counter-sacrifice.} Bxf2+ {Bishop sacrifice check, drag king out, stop castling.} 6. Kf1 {King steps aside; castling gone, Rh1 awkward.} Qe7 {Queen attacks Nf7/e4, keep attack going.} 7. Nxh8 {Capture rook, but knight trapped in corner.} d5 {Strike centre, attack Bc4/e4, open Bc8. Lesson: Traxler is wild; safer beginner choice is 4.d3 quiet instead of Ng5 if you dislike king hunts.})
+5. exd5 {Capture, open e-file, pawn attacks Nc6.} Na5 {Correct defence: attack Bc4 and avoid Fried Liver. If Black recaptures Nxd5, punish below.}
+(5... Nxd5 {Blunder: recapture in centre, knight and f7 both targets, king shelter weak.} 6. Nxf7 {Fried Liver sacrifice: drag king out, attack with checks and development.} Kxf7 {Capture knight, king exposed and cannot castle.} 7. Qf3+ {Check and attack Nd5 along diagonal; gain tempo.} Ke6 {King runs centre to defend Nd5, exactly where White wants it.} 8. Nc3 {Develop attacker, attack Nd5 again.} Ncb4 {Defend Nd5 and attack c2 counterplay.} 9. d4 {Open centre and Bc1 diagonal while Black king is stuck middle. Plan: Bg5, O-O, Rae1, every check opens lines toward king.})
+6. Bb5+ {Retreat bishop with check, gain tempo; knight a5 is far from centre.} c6 {Block check, attack Bb5/d5 pawn.} 7. dxc6 {Capture, attack b7/d7, force recapture.} bxc6 {Recapture, attack Bb5, open b-file; Black structure damaged but pieces active.} 8. Bd3 {Retreat bishop, eye h7 diagonal for kingside attack.} Nd5 {Centralise knight, attack f4/c3/e3/b4, block centre.} 9. Nf3 {Bring knight home, attack e5, prepare castle/develop normally. Lesson: after winning pawn vs Two Knights, castle and develop; do not grab more material.} Bd6 {Develop, defend e5, eye h2 diagonal. Plan: O-O, Nc3, Re1, return pawn if needed to finish development.} *
+
+[Event "Italian Game Chapter 6 - Evans Gambit Punish Bc5"]
+[Site "Beginner study notes - punish deviations"]
+[Date "2026.12.25"]
+[Round "6"]
+[White "White - Evans attacker"]
+[Black "Black - Bc5 defender"]
+[Result "*"]
+[ECO "C51"]
+[Opening "Italian Game, Evans Gambit"]
+
+1. e4 {Claim centre.} e5 {Black mirrors.} 2. Nf3 {Attack e5.} Nc6 {Defend e5.} 3. Bc4 {Attack f7.} Bc5 {Mirror, attack f2, control d4.} 4. b4 {Evans Gambit trap/attack: offer pawn to deflect Bc5 from f2/d4 control, gain tempo c3, build centre d4, attack f7.} Bxb4 {Accepted: take pawn, bishop exposed on b4.}
+(4... Bb6 {Declined: refuse pawn, keep bishop safe on a7-g1 diagonal eyeing f2. Punish with a4 space and Nc3/d3 centre.} 5. a4 {Gain queenside space, threaten a5 attack Bb6.} a6 {Give bishop a7 room, challenge expansion.} 6. Nc3 {Develop, support e4, control d5.} Nf6 {Develop, attack e4. Plan: d3, O-O, Be3/Qd2, pressure f7/e5; you have space from a4/b4.})
+5. c3 {Attack Bb4 with tempo, prepare d4 centre for free.} Ba5 {Retreat, eye e1/d2 diagonal, keep extra pawn.}
+(5... Bf8 {Mayet Defense: run home, ignore queenside. Punish by using centre/development fast before Black catches up.} 6. d4 {Break centre, attack e5, open Bc1/Qd1.} d6 {Support e5, open Bc8.} 7. Qb3 {Battery behind Bc4 toward f7, attack b7 pawn.} Qd7 {Defend f7 area, connect rooks.} 8. dxe5 {Open centre, attack d6 pawn.} dxe5 {Recapture, open Bc8 diagonal. Plan: Nc3, Be3, O-O, Rad1, e6/f7 pressure; Black bishop f8 is passive.})
+6. d4 {Strike centre while bishop far from kingside; attack e5, open Bc1/Qd1.} d6 {Support e5, keep centre closed, try develop/castle.}
+(6... exd4 {Morphy direction: capture, stay pawn up, open centre while uncastled. Punish with castle and Ba3/Qb3 attack.} 7. O-O {Castle first, offer c3 pawn if needed; compensation is development, Re1, Ba3/Qb3 vs f7.} d6 {Support centre, open Bc8, catch up development.} 8. cxd4 {Recapture, rebuild d4/e4 centre, open both bishops.} Bb6 {Retreat bishop safe, eye f2.} 9. Nc3 {Develop, pressure d5, support e4.} Nf6 {Develop, attack e4. Plan: Be3, Re1, Qd3/Qb3, e5 break against king.})
+7. Qb3 {Battery behind Bc4 toward f7, attack b7 pawn; double pressure.} Qd7 {Defend f7, connect rooks.} 8. dxe5 {Open centre, attack d6 pawn, lines open while Black king middle.} Bb6 {Retreat bishop safe, eye f2. Plan: Nc3, Be3, O-O, Rad1, e6 break vs f7/d7. Black must castle and return pawn if needed.} *
+
+[Event "Italian Game Chapter 7 - Greco and Centre Fork Punish Greed"]
+[Site "Beginner study notes - punish deviations"]
+[Date "2026.12.25"]
+[Round "7"]
+[White "White - centre attacker"]
+[Black "Black - greedy defender"]
+[Result "*"]
+[ECO "C54"]
+[Opening "Italian Game, Greco Attack"]
+
+1. e4 {Claim centre.} e5 {Black mirrors.} 2. Nf3 {Attack e5.} Nc6 {Defend e5.} 3. Bc4 {Attack f7.} Bc5 {Mirror, attack f2.} 4. c3 {Prepare d4, Bc4 retreat c2.}
+(4. O-O {Max Lange / centre fork direction: castle first, then d4/e5 break punishes greedy captures.} Nf6 {Develop, attack e4.} 5. d4 {Break centre, attack e5/Bc5.} exd4 {Capture, open e-file.} 6. e5 {Push pawn, attack Nf6, open Bc1/Qd1 lines.} d5 {Counter-block Bc4 diagonal, attack e4/c4 ideas.} 7. exf6 {Capture knight, damage king shelter, open e-file.} dxc4 {Capture bishop, win piece but open centre and expose king.} 8. Re1+ {Check on e-file, gain tempo, attack Be6/king.} Be6 {Block check, defend king, eye b3/g4 diagonals.} 9. Ng5 {Attack Be6/f7, bring another attacker with tempo.} Qd5 {Queen centralises, attacks Ng5/g2 ideas, defend e6 area.} 10. Nc3 {Develop, attack Qd5, gain tempo.} Qf5 {Queen retreats, attacks f6 pawn/g5 knight area.} 11. Nce4 {Centralise knight, attack f6/c5/d6, support Ng5 attack.} O-O-O {Black castles queenside to escape centre, but pawn structure and c4 pawn are targets.} 12. g4 {Attack Qf5 with tempo, open kingside lines. Lesson: centre fork e5/d5 breaks punish Black if they grab material and leave king middle.})
+4... Nf6 {Attack e4.}
+(4... d5 {Early centre break: Black attacks e4/c4 ideas before developing. Punish by capturing and playing d4 with tempo.} 5. exd5 {Capture, open e-file/bishop diagonals.} Nf6 {Develop, attack d5/e4 squares.} 6. d4 {Build centre, attack e5/Bc5, open Bc1.} exd4 {Capture, open e-file.} 7. cxd4 {Recapture, keep d4 pawn centre, open Bc1 diagonal.} Bb4+ {Check, pin/block ideas, attack Nc3 square.} 8. Bd2 {Block check with bishop, offer trade, keep centre.} Bxd2+ {Trade bishops with check, slow attack.} 9. Nbxd2 {Recapture develop knight, support e4/d4 ideas.} Nxd5 {Capture d5 pawn, centralise knight.} 10. Qb3 {Attack Nd5/f7/b7, gain tempo.} Be6 {Defend Nd5, challenge Qb3 diagonal. Plan: O-O, Rfe1, Rac1, pressure e5/d6; Black early d5 opened lines for your developed pieces.})
+5. d4 {Greco Attack: break centre immediately, attack e5/Bc5, open lines while Black king middle.} exd4 {Capture, open e-file for Nf6 attack on e4.} 6. cxd4 {Recapture, strong d4/e4 centre, open Bc1 diagonal.} Bb4+ {Check, force block, attack Nc3 square.} 7. Nc3 {Block and develop, sharp gambit: knight can be captured, follow-up required. Safer is Bd2.}
+(7. Bd2 {Safer: block check, offer bishop trade, keep centre.} Bxd2+ {Trade with check, slow attack.} 8. Nbxd2 {Recapture develop, keep pawn centre.} d5 {Counter centre, attack Bc4 diagonal.} 9. exd5 {Capture, open e-file.} Nxd5 {Recapture centralise knight, attack c3/f4. Normal position, less trappy.})
+7... Nxe4 {Grab e4 pawn, attack Nc3/f2; greed dangerous with king centre.} 8. O-O {Castle, prepare Re1 pin Ne4 against Ke8.} Bxc3 {Capture blocker knight, damage pawn structure, remove d5/e4 defender.}
+(8... Nxc3 {Greedy trap: capture with knight, hope win material. Punish Qb3 double attack.} 9. bxc3 {Recapture, open b-file toward b7.} Bxc3 {Grab another pawn, attack Ra1 diagonal.} 10. Qb3 {Key double attack: f7 and Bc3 at same time; Black cannot save both.} Bxa1 {Blunder: take rook, remove defender, allow Bxf7 crash.} 11. Bxf7+ {Sacrifice check, drag king out, open Qb3 line.} Kf8 {King steps aside; Ke7 walks into checks.} 12. Bg5 {Develop with tempo, threaten Ne5 and Qf7 mate. Lesson: open lines/checks worth more than corner rook when king centre.})
+9. d5 {Push pawn tempo, attack Nc6, gain space, open Bc1 diagonal.} Bf6 {Retreat bishop active diagonal, eye b2, defend kingside.} 10. Re1 {Attack Ne4 on e-file; knight pinned against Ke8.} Ne7 {Retreat knight, attack d5 pawn, open queen/c-pawn defence.} 11. Rxe4 {Win knight back, rook central attacks e-file/fourth rank. Plan: Bg5, Qd3, Rae1, pressure f7; Black must castle/trade quickly.} *
+
+[Event "Italian Game Chapter 8 - Belloni Trap Qa4 Fork"]
+[Site "Beginner study notes - punish deviations"]
+[Date "2026.12.25"]
+[Round "8"]
+[White "White - trap setter"]
+[Black "Black - bishop trapped"]
+[Result "*"]
+[ECO "C53"]
+[Opening "Italian Game, Belloni Trap"]
+
+1. e4 {Claim centre.} e5 {Black mirrors.} 2. Nf3 {Attack e5.} Nc6 {Defend e5.} 3. Bc4 {Attack f7.} Bc5 {Mirror, attack f2.} 4. c3 {Prepare d4, Bc4 retreat c2.} d6 {Black plays solid d6 instead of Nf6; supports e5, opens Bc8. Punish with d4 and Belloni fork if Bb4+ check comes.} 5. d4 {Break centre, attack e5/Bc5 while Black uncastled.} exd4 {Capture, open e-file.} 6. cxd4 {Recapture, d4/e4 centre, open Bc1 diagonal.} Bb4+ {Check, force reaction, attack e1 diagonal.} 7. Kf1 {Trap move: king steps aside instead of blocking; keep Nb1 free for Nc3 and d5 push tempo. King can walk back Kg1/h3 later.} Nf6 {Develop, attack e4, think Kf1 is weakness.} 8. d5 {Push pawn tempo, attack Nc6, gain space, open Bc1/Qd1-a4 diagonal.} Ne5 {Retreat knight, attack Bc4/Nf3; looks active but leaves Bb4 exposed to queen fork.} 9. Qa4+ {Key fork: check along a4-e8 diagonal and attack Bb4 along fourth rank. Black must block check, bishop falls.} c6 {Block check, but does not save Bb4.} 10. Qxb4 {Capture bishop, win piece. Plan: Kg1, h3, Nc3, Be3, pressure e5/d6. Lesson: look for queen checks that also attack loose piece; check forces reply, capture is free.} *
+
+[Event "Italian Game Chapter 9 - Nd5 Trick vs Symmetrical Bc5"]
+[Site "Beginner study notes - punish deviations"]
+[Date "2026.12.25"]
+[Round "9"]
+[White "White - positional attacker"]
+[Black "Black - symmetrical defender"]
+[Result "*"]
+[ECO "C50"]
+[Opening "Italian Game, Symmetrical Variation"]
+
+1. e4 {Claim centre.} e5 {Black mirrors.} 2. Nf3 {Attack e5.} Nc6 {Defend e5.} 3. Bc4 {Attack f7.} Bc5 {Mirror, attack f2.} 4. Nc3 {Develop, support e4, control d5; hidden idea Nd5 jump attacks queen/c7.} Nf6 {Develop, attack e4, keep symmetry.} 5. d3 {Support e4, open Bc1, keep centre flexible.} d6 {Support e5, open Bc8, keep symmetry.} 6. Bg5 {Pin Nf6 to Qd8 diagonal; if knight moves, queen exposed. Break symmetry and ask question.} h6 {Ask bishop move/capture, gain tempo, weaken g6/kingside shield.} 7. Bxf6 {Capture pinned knight, force queen recapture to exposed f6 square.}
+(7. Bh4 {Legal-style attack: keep pin, invite g5 pawn push weakening king.} g5 {Push pawn, attack Bh4, gain space but weaken f5/h5 and king shelter.} 8. Nxg5 {Sacrifice knight to open h-file/diagonals and attack f7/h6 area.} hxg5 {Capture knight, open h-file for White rook ideas.} 9. Bxg5 {Recapture, bishop attacks Nf6/Qd8 pin again; plan Nd5, Qf3, O-O-O, pressure f7/d6. Lesson: g5 push against Bg5 pin often weakens king more than it gains tempo.})
+7... Qxf6 {Recapture queen, active but exposed to Nd5 tempo.} 8. Nd5 {Key trick: knight outpost attacks Qf6 and c7 fork square; gain tempo chasing queen.} Qd8 {Queen retreats home; White gained time and strong Nd5.} 9. c3 {Prepare d4, Bc4 retreat c2, control d4/b4.} Be6 {Develop, attack Nd5/Bc4 diagonal, trade outpost.} 10. d4 {Break centre while Black queen passive; attack e5/Bc5.} exd4 {Capture, open e-file.} 11. cxd4 {Recapture, pawn centre, open Bc1 diagonal/c-file ideas.} Bb6 {Retreat bishop safe, eye f2.} 12. Nxb6 {Trade outpost knight for bishop, damage queenside structure.} axb6 {Recapture opens a-file, doubled b6/b7 pawns targets.} 13. d5 {Pawn fork: attack Be6 and Nc6 at same time; one must move and lose time. Plan: O-O, Qd2, Rac1, attack b6/e6. Lesson: Nd5 tempo plus d4/d5 pawn forks punish symmetrical queen recapture.} *
+
+[Event "Italian Game Chapter 10 - Jerome Warning and f7 Greed"]
+[Site "Beginner study notes - punish deviations"]
+[Date "2026.12.25"]
+[Round "10"]
+[White "White - wild sacrificer"]
+[Black "Black - calm defender"]
+[Result "*"]
+[ECO "C50"]
+[Opening "Italian Game, Jerome Gambit"]
+
+1. e4 {Claim centre.} e5 {Black mirrors.} 2. Nf3 {Attack e5.} Nc6 {Defend e5.} 3. Bc4 {Attack f7.} Bc5 {Mirror, attack f2.} 4. Bxf7+ {Jerome Gambit warning: sacrifice bishop on f7 check, drag king out, then Nxe5. Wild, works only if Black panics; calm defence refutes it. Do not play this in serious games unless calculated.} Kxf7 {Capture bishop; king exposed but Black up piece, must stay calm and return material if needed.} 5. Nxe5+ {Capture e5 check, attack Nc6, keep king hunt going.} Nxe5 {Correct calm defence: capture knight, remove attacker, keep extra piece.}
+(5... Ke6 {Panic defence: king runs centre to defend material, walks into checks.} 6. Qg4+ {Queen check, attack king/Ne5 area, force capture/run.} Kxe5 {Capture knight centre, king surrounded by open lines.} 7. d4+ {Pawn check, open Bc1 diagonal, attack Bc5.} Bxd4 {Block check capture pawn.} 8. Bf4+ {Bishop check, drive king open, attack d6/b8 diagonal.} Kf6 {King runs kingside, still exposed.} 9. Bg5+ {Bishop check, attack Qd8 diagonal once king moves.} Kf7 {King steps back, queen d8 undefended.} 10. Bxd8 {Capture queen, sacrifice becomes winning material.} Nxd8 {Recapture bishop. Lesson: Jerome works only vs panic; calm captures win for Black.})
+6. d4 {Fork Bc5/Ne5 with pawn, try win material back, open Bc1.} Qh4 {Counterattack e4 and f2 mate diagonal; force White castle/defend.} 7. O-O {Castle, defend f2 with rook.} Qxe4 {Capture e4 pawn, stay ahead material, attack centre.} 8. dxc5 {Capture bishop, reduce deficit, but Black still extra piece.} Nf6 {Develop, defend kingside, prepare king safety Kg8/Ke8. Lesson for Italian player: attack f7 with pieces and pawn breaks, not Bxf7 sacrifice unless forced mate calculated. Your real traps are Evans, Greco, Fried Liver, Belloni, Nd5 trick.} *
