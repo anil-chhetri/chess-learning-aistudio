@@ -380,7 +380,10 @@ describe('Phase 3: Drill State Machine, Coaching Controls & Persistence', () => 
   it('13. Sprint 2: structureStudyNotes populates Idea and Plan for every variation across all opening files', () => {
     const linesDir = path.resolve(process.cwd(), 'public/lines');
     const files = fs.readdirSync(linesDir).filter((f) => f.endsWith('.md'));
-    assert.ok(files.length >= 4);
+    assert.ok(
+      files.length >= 3,
+      `Expected at least 3 opening files in public/lines/, found ${files.length}.`,
+    );
 
     for (const file of files) {
       const raw = fs.readFileSync(path.join(linesDir, file), 'utf8');

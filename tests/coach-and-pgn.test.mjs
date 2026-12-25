@@ -13,12 +13,12 @@ import { parseAndValidateOpening } from '../src/lib/validate.ts';
 describe('Progressive Coach Chat & Isolated PGN Library', () => {
   it('1. buildCoachTimeline schedules Idea at ply 0 and unlocks Plan / Watch Out / Recap progressively', () => {
     const raw = fs.readFileSync(
-      path.resolve(process.cwd(), 'public/lines/italian-gambit.md'),
+      path.resolve(process.cwd(), 'public/lines/queens-gambit.md'),
       'utf8',
     );
     const opening = parseAndValidateOpening(raw);
-    const scotch = opening.variations[0];
-    const timeline = buildCoachTimeline(opening, scotch);
+    const variation = opening.variations[0];
+    const timeline = buildCoachTimeline(opening, variation);
 
     assert.ok(timeline.length >= 4);
     assert.equal(timeline[0].kind, 'welcome');
@@ -26,7 +26,7 @@ describe('Progressive Coach Chat & Isolated PGN Library', () => {
 
     const recap = timeline[timeline.length - 1];
     assert.equal(recap.kind, 'recap');
-    assert.equal(recap.triggerPly, scotch.moves.length);
+    assert.equal(recap.triggerPly, variation.moves.length);
 
     const planMsg = timeline.find((m) => m.kind === 'plan');
     assert.ok(planMsg);
