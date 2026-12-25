@@ -12,6 +12,7 @@ import { ChessBoard } from './components/ChessBoard.tsx';
 import { CompletionModal } from './components/CompletionModal.tsx';
 import { FormatSpecView } from './components/FormatSpecView.tsx';
 import { MoveHistory } from './components/MoveHistory.tsx';
+import { NotebookView } from './components/NotebookView.tsx';
 import { NotesPanel } from './components/NotesPanel.tsx';
 import { OpeningList } from './components/OpeningList.tsx';
 import { ParserLab } from './components/ParserLab.tsx';
@@ -54,7 +55,7 @@ import {
   saveVariationStats,
 } from './lib/storage.ts';
 
-type AppTab = 'board' | 'parser' | 'spec';
+type AppTab = 'board' | 'notebook' | 'parser' | 'spec';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('board');
@@ -593,6 +594,17 @@ export default function App() {
             </button>
             <button
               type="button"
+              onClick={() => setActiveTab('notebook')}
+              className={`py-1 ds-text-body-bold border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-700 ${
+                activeTab === 'notebook'
+                  ? 'border-primary-700 text-neutral-900'
+                  : 'border-transparent text-neutral-500 hover:text-neutral-900'
+              }`}
+            >
+              Notebook
+            </button>
+            <button
+              type="button"
               onClick={() => setActiveTab('parser')}
               className={`py-1 ds-text-body-bold border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-700 ${
                 activeTab === 'parser'
@@ -641,6 +653,17 @@ export default function App() {
           }`}
         >
           Board
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('notebook')}
+          className={`py-1 ds-text-label border-b-2 transition-colors whitespace-nowrap shrink-0 ${
+            activeTab === 'notebook'
+              ? 'border-primary-700 text-neutral-900'
+              : 'border-transparent text-neutral-500'
+          }`}
+        >
+          Notebook
         </button>
         <button
           type="button"
@@ -842,6 +865,10 @@ export default function App() {
               </div>
             </section>
           </div>
+        )}
+
+        {activeTab === 'notebook' && (
+          <NotebookView muted={muted} onToggleMute={handleToggleMute} />
         )}
 
         {activeTab === 'parser' && (
