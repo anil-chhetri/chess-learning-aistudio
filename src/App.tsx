@@ -16,6 +16,7 @@ import { MoveHistory } from './components/MoveHistory.tsx';
 import { NotebookView } from './components/NotebookView.tsx';
 import { OpeningList } from './components/OpeningList.tsx';
 import { ParserLab } from './components/ParserLab.tsx';
+import { PuzzlesView } from './components/PuzzlesView.tsx';
 import { SidePeekHandle } from './components/SidePeekHandle.tsx';
 import { TurnBanner, type SessionMode } from './components/TurnBanner.tsx';
 import {
@@ -55,7 +56,7 @@ import {
   saveVariationStats,
 } from './lib/storage.ts';
 
-type AppTab = 'board' | 'notebook' | 'parser' | 'spec';
+type AppTab = 'board' | 'puzzles' | 'notebook' | 'parser' | 'spec';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('board');
@@ -609,6 +610,17 @@ export default function App() {
             </button>
             <button
               type="button"
+              onClick={() => setActiveTab('puzzles')}
+              className={`py-1 ds-text-body-bold border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-700 ${
+                activeTab === 'puzzles'
+                  ? 'border-primary-700 text-neutral-900'
+                  : 'border-transparent text-neutral-500 hover:text-neutral-900'
+              }`}
+            >
+              Puzzles
+            </button>
+            <button
+              type="button"
               onClick={() => setActiveTab('notebook')}
               className={`py-1 ds-text-body-bold border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-700 ${
                 activeTab === 'notebook'
@@ -646,6 +658,17 @@ export default function App() {
           }`}
         >
           Board
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('puzzles')}
+          className={`py-1 ds-text-label border-b-2 transition-colors whitespace-nowrap shrink-0 ${
+            activeTab === 'puzzles'
+              ? 'border-primary-700 text-neutral-900'
+              : 'border-transparent text-neutral-500'
+          }`}
+        >
+          Puzzles
         </button>
         <button
           type="button"
@@ -857,6 +880,10 @@ export default function App() {
           </div>
         )}
 
+        {activeTab === 'puzzles' && (
+          <PuzzlesView muted={muted} onToggleMute={handleToggleMute} />
+        )}
+
         {activeTab === 'notebook' && (
           <NotebookView
             muted={muted}
@@ -916,7 +943,8 @@ export default function App() {
           <span>
             Saved PGNs live in{' '}
             <span className="font-mono-tabular text-neutral-700">public/pgn/</span>{' '}
-            and appear in your Opening Library for repeat practice.
+            and trap puzzles load from{' '}
+            <span className="font-mono-tabular text-neutral-700">public/puzzle/</span>.
           </span>
 
           <div className="flex items-center gap-4">

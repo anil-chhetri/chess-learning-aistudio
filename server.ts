@@ -21,10 +21,13 @@ const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 const MAX_PGN_BYTES = 2 * 1024 * 1024;
 const VALID_FILENAME_RE = /^[a-zA-Z0-9][a-zA-Z0-9-_]{0,79}\.pgn$/;
+const VALID_PUZZLE_FILENAME_RE = /^[a-zA-Z0-9][a-zA-Z0-9 _.-]{0,119}\.pgn$/i;
 
 const WORKSPACE_ROOT = process.cwd();
 const PGN_DIR = path.resolve(WORKSPACE_ROOT, 'public/pgn');
 const PGN_INDEX_PATH = path.resolve(PGN_DIR, 'index.json');
+const PUZZLE_DIR = path.resolve(WORKSPACE_ROOT, 'public/puzzle');
+const PUZZLE_INDEX_PATH = path.resolve(PUZZLE_DIR, 'index.json');
 const DIST_DIR = path.resolve(WORKSPACE_ROOT, 'dist');
 
 function ensurePgnDir(): void {
@@ -259,8 +262,142 @@ function syncCatalogWithDisk(): PgnCatalogEntry[] {
   return synced;
 }
 
+function ensurePuzzleDir(): void {
+  if (!fs.existsSync(PUZZLE_DIR)) {
+    fs.mkdirSync(PUZZLE_DIR, { recursive: true });
+  }
+  if (!fs.existsSync(PUZZLE_INDEX_PATH)) {
+    fs.writeFileSync(
+      PUZZLE_INDEX_PATH,
+      `${JSON.stringify({ files: [] }, null, 2)}\n`,
+      'utf8',
+    );
+  }
+}
+
+function resolveSafePuzzlePath(filename: string): string | null {
+  if (
+    typeof filename !== 'string' ||
+    filename.includes('..') ||
+    filename.includes('/') ||
+    filename.includes('\\') ||
+    !VALID_PUZZLE_FILENAME_RE.test(filename)
+  ) {
+    return null;
+  }
+  const resolved = path.resolve(PUZZLE_DIR, filename);
+  if (!resolved.startsWith(PUZZLE_DIR + path.sep)) {
+    return null;
+  }
+  return resolved;
+}
+
+function readPuzzleCatalogFile(): Map<string, PgnCatalogEntry> {
+  ensurePuzzleDir();
+  const map = new Map<string, PgnCatalogEntry>();
+  try {
+    const raw = fs.readFileSync(PUZZLE_INDEX_PATH, 'utf8');
+    const parsed = JSON.parse(raw) as Partial<PgnCatalogFile>;
+    if (Array.isArray(parsed.files)) {
+      for (const item of parsed.files) {
+        if (
+          item &&
+          typeof item.filename === 'string' &&
+          resolveSafePuzzlePath(item.filename)
+        ) {
+          map.set(item.filename, {
+            filename: item.filename,
+            title:
+              typeof item.title === 'string' && item.title.trim()
+                ? item.title.trim()
+                : titleFromFilename(item.filename.replace(/\.pgn$/i, '.pgn')),
+            updatedAt:
+              typeof item.updatedAt === 'string'
+                ? item.updatedAt
+                : new Date().toISOString(),
+            moveCount:
+              typeof item.moveCount === 'number' && Number.isFinite(item.moveCount)
+                ? Math.max(0, Math.round(item.moveCount))
+                : 0,
+            noteCount:
+              typeof item.noteCount === 'number' && Number.isFinite(item.noteCount)
+                ? Math.max(0, Math.round(item.noteCount))
+                : 0,
+            ...(typeof item.gameCount === 'number' && Number.isFinite(item.gameCount)
+              ? { gameCount: Math.max(1, Math.round(item.gameCount)) }
+              : {}),
+            sizeBytes:
+              typeof item.sizeBytes === 'number' && Number.isFinite(item.sizeBytes)
+                ? Math.max(0, Math.round(item.sizeBytes))
+                : 0,
+          });
+        }
+      }
+    }
+  } catch {
+    // Ignore unreadable catalog
+  }
+  return map;
+}
+
+function writePuzzleCatalogAtomic(entries: PgnCatalogEntry[]): void {
+  ensurePuzzleDir();
+  const payload = `${JSON.stringify({ files: entries }, null, 2)}\n`;
+  const tmpPath = path.resolve(
+    PUZZLE_DIR,
+    `.index.${process.pid}.${Date.now()}.tmp`,
+  );
+  fs.writeFileSync(tmpPath, payload, 'utf8');
+  fs.renameSync(tmpPath, PUZZLE_INDEX_PATH);
+}
+
+function syncPuzzleCatalogWithDisk(): PgnCatalogEntry[] {
+  ensurePuzzleDir();
+  const existing = readPuzzleCatalogFile();
+  const diskFiles = fs
+    .readdirSync(PUZZLE_DIR)
+    .filter((name) => resolveSafePuzzlePath(name) !== null)
+    .sort((a, b) => a.localeCompare(b));
+
+  const synced: PgnCatalogEntry[] = [];
+  for (const filename of diskFiles) {
+    const safePath = resolveSafePuzzlePath(filename);
+    if (!safePath) continue;
+    const stat = fs.statSync(safePath);
+    const meta = existing.get(filename);
+    if (meta && meta.sizeBytes === stat.size && typeof meta.gameCount === 'number') {
+      synced.push(meta);
+    } else {
+      const content = fs.readFileSync(safePath, 'utf8');
+      const est = estimatePgnStats(content);
+      synced.push({
+        filename,
+        title:
+          meta?.title ||
+          titleFromFilename(filename.replace(/\.pgn$/i, '')),
+        updatedAt: stat.mtime.toISOString(),
+        moveCount:
+          meta && meta.sizeBytes === stat.size
+            ? meta.moveCount || est.moveCount
+            : est.moveCount,
+        noteCount:
+          meta && meta.sizeBytes === stat.size
+            ? meta.noteCount || est.noteCount
+            : est.noteCount,
+        gameCount: est.gameCount,
+        sizeBytes: stat.size,
+      });
+    }
+  }
+
+  synced.sort((a, b) => a.title.localeCompare(b.title));
+  writePuzzleCatalogAtomic(synced);
+  return synced;
+}
+
 async function startServer(): Promise<void> {
   ensurePgnDir();
+  ensurePuzzleDir();
   const app = express();
   app.use(express.json({ limit: '2mb' }));
 
@@ -419,10 +556,42 @@ async function startServer(): Promise<void> {
     }
   });
 
+  // List all puzzle PGNs inside public/puzzle (strictly isolated from public/pgn and public/lines)
+  app.get('/api/puzzle-files', (_req, res) => {
+    try {
+      const files = syncPuzzleCatalogWithDisk();
+      res.json({ files });
+    } catch (err) {
+      console.error('Failed to list public/puzzle:', err);
+      res.status(500).json({ error: 'Could not read puzzle folder.' });
+    }
+  });
+
+  // Read a single puzzle PGN file from public/puzzle
+  app.get('/api/puzzle-files/:filename', (req, res) => {
+    const safePath = resolveSafePuzzlePath(req.params.filename);
+    if (!safePath) {
+      res.status(400).json({ error: 'Invalid puzzle filename.' });
+      return;
+    }
+    if (!fs.existsSync(safePath)) {
+      res.status(404).json({ error: 'Puzzle file not found.' });
+      return;
+    }
+    try {
+      const pgn = fs.readFileSync(safePath, 'utf8');
+      res.json({ filename: req.params.filename, pgn });
+    } catch (err) {
+      console.error('Failed to read puzzle file:', err);
+      res.status(500).json({ error: 'Could not read puzzle file.' });
+    }
+  });
+
   const isProd = process.env.NODE_ENV === 'production';
 
   if (isProd) {
     app.use('/pgn', express.static(PGN_DIR));
+    app.use('/puzzle', express.static(PUZZLE_DIR));
     app.use(express.static(DIST_DIR));
     app.get('*', (_req, res) => {
       res.sendFile(path.resolve(DIST_DIR, 'index.html'));

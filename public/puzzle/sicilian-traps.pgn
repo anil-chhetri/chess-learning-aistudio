@@ -1,0 +1,23 @@
+[Event "Sicilian Trap 1 - Poisoned Pawn Najdorf"]
+[Site "Beginner study notes"]
+[Date "2026.12.25"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[ECO "B97"]
+[Opening "Sicilian Defense, Najdorf, Poisoned Pawn"]
+
+1. e4 {Claim the centre and open lines for the queen and bishop.} c5 {Sicilian: fight for d4 from the side and prepare counterplay down the half-open c-file.} 2. Nf3 {Develop and prepare d4, controlling e5 and d4.} d6 {Support e5/e6, open the bishop on c8, and control e5.} 3. d4 {Open Sicilian: break the centre open and gain space.} cxd4 {Black trades a flank pawn for White's central pawn and gains the c-file.} 4. Nxd4 {Centralise the knight, attacking b5, c6, e6 and f5.} Nf6 {Develop and attack e4, forcing White to defend it.} 5. Nc3 {Defend e4, develop, and control d5.} a6 {Najdorf: stop Nb5 and prepare b5 queenside expansion.} 6. Bg5 {Pin the knight on f6 to the queen and pressure the kingside; e5 is the threat.} e6 {Block the pin diagonal and build the solid d6/e6 centre.} 7. f4 {Gain kingside space, support e5, and prepare f5 against e6.} Qb6 {Counterattack: queen hits Nd4 and the b2 pawn at the same time.} 8. Qd2 {Key move: defend Nd4 and invite Qxb2. White wants to gain time chasing the queen.} Qxb2 {Poisoned Pawn: Black wins a pawn, but the queen leaves the kingside defence.} 9. Rb1 {Gain a tempo by attacking the queen; White develops the attack for free.} Qa3 {Queen retreats, still eyeing a2/c3 but out of the defence.} 10. f5 {Break against e6 before Black castles; open lines toward the king.} Nc6 {Develop and attack Nd4, trying to trade attackers.} 11. fxe6 {Open the f-file and the diagonal toward f7.} fxe6 {Recapture, but f7 and the e-file are now weaker.} 12. Nxc6 {Trade the central knight to damage Black's structure.} bxc6 {Recapture toward the centre; pawns on c6/e6 become targets.} 13. e5 {Break in the centre, attacking Nf6 and d6 while Black's queen is on a3.} dxe5 {Capture and open the bishop on c8 diagonal.} 14. Bxf6 {Capture the knight and damage Black's king shelter.} gxf6 {Recapture opens the g-file, but the king's pawn cover is broken. Lesson: grabbing b2 wins a pawn and loses time, and time is worth more in the Sicilian.} *
+
+[Event "Sicilian Trap 2 - Dragon Exchange Sacrifice"]
+[Site "Beginner study notes"]
+[Date "2026.12.25"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[ECO "B78"]
+[Opening "Sicilian Defense, Dragon, Yugoslav Attack"]
+
+1. e4 {Claim the centre.} c5 {Sicilian: fight for d4 and prepare the c-file.} 2. Nf3 {Develop and prepare d4.} d6 {Support e5, open Bc8, control e5.} 3. d4 {Open the centre.} cxd4 {Trade flank pawn for central pawn.} 4. Nxd4 {Centralise the knight.} Nf6 {Attack e4.} 5. Nc3 {Defend e4 and control d5.} g6 {Dragon: prepare Bg7 fianchetto on the long diagonal toward b2/d4.} 6. Be3 {Yugoslav Attack: support Nd4, prepare Qd2, f3 and O-O-O pawn storm.} Bg7 {Dragon bishop: defends the king and attacks b2/d4. White wants to trade it with Bh6.} 7. f3 {Support e4, stop Ng4, prepare g4/h4 storm.} O-O {Castle behind the Dragon bishop; White now knows where to aim.} 8. Qd2 {Connect rooks, prepare O-O-O, eye h6 for Bh6.} Nc6 {Develop and attack Nd4, prepare Bd7/Rc8 and Rxc3 ideas.} 9. Bc4 {Attack f7 and control queenside squares; clear f1 for castling long.} Bd7 {Develop, connect rooks, prepare Rc8.} 10. O-O-O {Castle queenside; rook on d1 pressures d6. Opposite castling means a pawn race.} Rc8 {Rook on the half-open c-file, aiming at c2 and preparing Rxc3.} 11. Bb3 {Retreat before Ne5/Rc4 trap the bishop; keep aiming at f7.} Ne5 {Centralise, attack c4/f3/g4, prepare Nc4.} 12. h4 {Start the storm: h5 will open the h-file against Black's king.} h5 {Stop h5, but create a target on h5 and weaken g6.} 13. Kb1 {Tuck the king away from the c-file and prepare g4.} Nc4 {Attack Qd2 and Bb3; force a trade.} 14. Bxc4 {Capture the knight and remove an attacker.} Rxc4 {Recapture with the rook, now aiming at c3 and the White king.} 15. g4 {Attack h5 and open lines toward Black's king.} hxg4 {Capture and open the h-file area, but White gains tempi.} 16. h5 {Attack g6 and threaten hxg6 to tear open the king shelter.} Nxh5 {Capture the pawn and defend g7 area, but the knight is exposed.} 17. Bh6 {Attack Bg7, the Dragon bishop and king's main defender.} Bxh6 {Trade bishops; dark squares around Black's king weaken.} 18. Qxh6 {Queen attacks g7 and h5; mate ideas appear.} Rxc3 {Key trap move: exchange sacrifice. Remove Nc3 and force bxc3, tearing open Kb1's pawn shield.} 19. bxc3 {Forced recapture; the b-pawn leaves the king exposed.} Qc7 {Attack c3 and eye a5/a2. Lesson: in the Dragon, Black counterattacks the queenside king before White mates on the kingside.} *
