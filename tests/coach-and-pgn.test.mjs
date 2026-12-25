@@ -77,14 +77,19 @@ describe('Progressive Coach Chat & Isolated PGN Library', () => {
 
     assert.ok(entry);
     assert.equal(entry.parsed.title, 'Italian Game - Main Ideas and Traps');
-    assert.equal(entry.parsed.variations.length, 7);
-    assert.equal(entry.parsed.variations[0].name, 'Main Line');
+    assert.equal(entry.parsed.variations.length, 23);
+    assert.equal(new Set(entry.parsed.variations.map((v) => v.name)).size, 23);
+    assert.equal(entry.parsed.variations[0].displayName, 'Main Line');
+    assert.equal(
+      entry.parsed.variations[0].group,
+      'Italian Game Chapter 1 - Main Line Giuoco Piano and Pianissimo',
+    );
 
     const mainCoach = buildCoachTimeline(entry.parsed, entry.parsed.variations[0]);
-    assert.ok(mainCoach.some((m) => m.triggerPly === 1 && m.text.includes('claims the centre')));
+    assert.ok(mainCoach.some((m) => m.triggerPly === 1 && m.text.includes('claim the centre')));
     assert.ok(mainCoach.some((m) => m.moveTag === '3.Bc4'));
     assert.ok(
-      entry.parsed.variations.some((v) => v.name.includes('Blackburne Shilling Gambit')),
+      entry.parsed.variations.some((v) => v.name.includes('Shilling Gambit')),
     );
     assert.ok(entry.parsed.variations.some((v) => v.name.includes('Evans Gambit')));
     assert.ok(entry.parsed.variations.some((v) => v.name.includes('Two Knights Defense')));
