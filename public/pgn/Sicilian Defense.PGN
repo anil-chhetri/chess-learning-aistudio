@@ -1,0 +1,412 @@
+[Event "Sicilian Defense Chapter 1 - Open Sicilian and Najdorf English Attack"]
+[Site "365Chess Sicilian Defense guide - beginner study notes"]
+[Date "2026.12.25"]
+[Round "1"]
+[White "White - kingside attacker"]
+[Black "Black - Najdorf counterattacker"]
+[Result "*"]
+[ECO "B90"]
+[Opening "Sicilian Defense, Najdorf Variation"]
+[Annotator "Muse"]
+
+1. e4 {Goal: claim the centre and open lines for the queen on d1 and bishop on c1. In the Sicilian, White usually aims for a lead in development and a kingside attack.}
+1... c5 {The Sicilian Defense. Goal: fight for the centre from the side instead of mirroring with e5. The pawn on c5 attacks d4, so White cannot build a big pawn centre for free. Beginner idea: Black trades a flank pawn for White's central d-pawn later, then attacks down the half-open c-file.}
+2. Nf3 {Goal: develop toward the centre and prepare d4. The knight also controls d4 and e5, two squares that decide most Sicilian middlegames.}
+2... d6 {Goal: support a future e5 or e6 pawn structure, open the bishop on c8, and control e5 so White's knight cannot jump there easily. This move order leads toward the Najdorf, Scheveningen, Classical and Dragon, depending on Black's next choices.}
+3. d4 {Open Sicilian. Goal: break open the centre immediately and gain space. White wants open lines for the bishops and rooks before Black finishes development.}
+3... cxd4 {Goal: Black captures the central pawn with the flank pawn. This is the core Sicilian trade: Black gives up the c-pawn, White loses the d-pawn, and Black gets the half-open c-file for counterplay against c2 and the White queenside.}
+4. Nxd4 {Goal: recapture with the knight and centralise it on d4, where it attacks b5, c6, e6, f5 and f3. Watch out: this knight is strong but also a target for e5, Nc6 and Qa5 ideas.}
+4... Nf6 {Goal: develop and attack e4, forcing White to defend it, usually with Nc3. Black also prepares to castle and controls d5 and e4.}
+5. Nc3 {Goal: defend e4, develop, and control d5 and e4. The knight on c3 also supports a future Nd5 outpost jump in many Sicilian lines.}
+5... a6 {Najdorf Variation. Goal: stop Nb5, which would attack d6 and c7, and prepare queenside expansion with b5. Beginner point: a6 looks small, but it controls b5 and gives Black flexibility to choose e5, e6, b5 or Qc7 next.}
+6. Be3 {English Attack setup. Goal: develop the bishop, support the knight on d4, and prepare Qd2, f3 and castling queenside. Attack goal: White will castle long and push g4 and h4 against Black's kingside while Black counterattacks on the queenside.}
+(6. Bg5 {Classical Najdorf and Poisoned Pawn direction. Goal: pin the knight on f6 to the queen and pressure the kingside, threatening e5 to break the pin open.} 6... e6 {Goal: Black blocks the bishop's diagonal, opens the bishop on f8, and builds the solid d6 and e6 pawn centre.} 7. f4 {Goal: gain kingside space, support e5, and prepare a pawn storm with f5 against e6.} 7... Qb6 {Goal: Black counterattacks, hitting the knight on d4 along the diagonal and the b2 pawn down the file. This queen move is the start of the famous Poisoned Pawn variation.} 8. Qd2 {Goal: White defends the knight on d4 and connects the rooks, preparing castling queenside.} 8... Qxb2 {Poisoned Pawn. Goal: Black grabs the b2 pawn, but the queen is now far from the kingside defence and White gains time by chasing her.} 9. Rb1 {Goal: White attacks the queen with the rook and gains a tempo for the kingside attack.} 9... Qa3 {Goal: Black's queen retreats to a3, still eyeing a2 and c3, but she is out of play while White attacks in the centre.} 10. f5 {Goal: White breaks against e6, opening lines toward Black's king before Black can castle safely.} 10... Nc6 {Goal: Black develops and attacks the knight on d4, trying to trade attackers.} 11. fxe6 {Goal: White opens the f-file and the diagonal toward f7 by capturing on e6.} 11... fxe6 {Goal: Black recaptures and keeps a pawn on e6, but the f7 square and e-file are now weaker.} 12. Nxc6 {Goal: White trades the central knight to damage Black's pawn structure and open lines.} 12... bxc6 {Goal: Black recaptures toward the centre, opening the b-file for counterplay but leaving pawns on c6 and e6 as targets.} 13. e5 {Goal: White breaks in the centre, attacking the knight on f6 and the pawn on d6 while Black's queen is still on a3.} 13... dxe5 {Goal: Black captures to remove the central pawn and open the bishop on c8 diagonal.} 14. Bxf6 {Goal: White captures the knight and damages Black's kingside pawn shield.} 14... gxf6 {Goal: Black recaptures and opens the g-file, but the king's pawn cover is broken. Beginner lesson: grabbing b2 wins a pawn but loses time, and in the Sicilian time is often worth more than material.})
+(6. Bc4 {Sozin-style idea against the Najdorf. Goal: put the bishop on c4 where it attacks f7, the weak square near Black's king, exactly like in the Italian Game.} 6... e6 {Goal: Black blocks the bishop's diagonal to f7 and builds the solid d6 and e6 centre.} 7. Bb3 {Goal: White retreats the bishop before b5 kicks it, keeping it on the diagonal toward f7.} 7... b5 {Goal: Black expands on the queenside, gains space, and prepares Bb7 and pressure down the c-file.} 8. O-O {Goal: White castles kingside in this line and prepares f4 and Qf3, aiming at f7 and the kingside.} 8... Be7 {Goal: Black develops the bishop and prepares to castle, covering g5 and f6.} 9. Qf3 {Goal: White's queen eyes f7 and b7 along the diagonals, creating threats that Black must watch every move.} 9... Qc7 {Goal: Black's queen defends f7 area, eyes c2 down the c-file, and connects the rooks. This is the typical Sicilian queen square.})
+(6. h3 {Adams Attack. Goal: stop Bg4 pinning ideas, control g4 for a future pawn push, and prepare g4 in a slower way.} 6... e5 {Goal: Black strikes in the centre, attacking the knight on d4 and gaining space.} 7. Nde2 {Goal: White retreats the knight from d4 to e2, where it supports g3, f4 and c3 ideas and avoids being chased further.} 7... h5 {Goal: Black stops g4 before White can start the kingside pawn storm, gaining space on the edge.} 8. Nd5 {Goal: White jumps the knight to the d5 outpost, attacking the knight on f6 and the c7 square. The d5 square is the most important outpost in many Sicilians because Black's e-pawn and c-pawn no longer control it.} 8... Nxd5 {Goal: Black captures the outpost knight to remove it before it becomes permanent.} 9. exd5 {Goal: White recaptures and gains central space, opening the bishop on c1 diagonal. The pawn on d5 cramps Black and can become a passed pawn later.})
+6... e5 {Goal: Black strikes in the centre, attacking the knight on d4 and gaining space. The weakness created is the d5 square, which White will try to occupy with a knight, and the backward pawn on d6, which White will pressure.}
+7. Nb3 {Goal: White retreats the knight from d4 to b3, where it eyes a5, c5 and d4 and stays out of the way of Black's central pawns.}
+7... Be6 {Goal: Black develops the bishop, controls d5 and c4, and prepares to trade White's bishop on e3 or challenge the knight on b3 later.}
+8. f3 {Goal: White supports e4, stops Ng4 from attacking the bishop on e3, and prepares g4 for the kingside pawn storm. Beginner point: f3 is the key English Attack move because it protects e4 and the bishop while the pawns roll forward.}
+8... Be7 {Goal: Black develops the bishop and prepares to castle, covering g5 so White's g4 push does not win a piece.}
+9. Qd2 {Goal: White's queen connects the rooks, supports castling queenside, and eyes h6 along the diagonal for a future Bh6 trade of Black's kingside bishop.}
+9... O-O {Goal: Black castles kingside. Now the race is clear: White attacks the kingside, Black counterattacks the queenside and centre.}
+10. O-O-O {Goal: White castles queenside, putting the rook on d1 where it pressures the d6 pawn. Opposite-side castling means both sides attack with pawns because their own kings are on the other side.}
+10... Nbd7 {Goal: Black develops the last minor piece, supports e5 and f6, and prepares Rc8 and b5 queenside counterplay.}
+11. g4 {Goal: White starts the kingside pawn storm, threatening g5 to chase the knight on f6 away from defending the king. Attack goal: open the g-file or h-file, then bring queen and bishops toward h6, g7 and h7.}
+11... b5 {Goal: Black starts the queenside counter-storm, threatening b4 to chase the knight on c3 and open lines toward White's king on c1. End of this line: this is a race. White pushes g5, h4 and h5; Black pushes b4, plays Rc8, Nb6 and Qa5, and looks for the central break d5. Beginner lesson: in opposite-castling Sicilians, do not waste moves defending; every tempo counts in the pawn race.} *
+
+[Event "Sicilian Defense Chapter 2 - Scheveningen and Sozin Attack"]
+[Site "365Chess Sicilian Defense guide - beginner study notes"]
+[Date "2026.12.25"]
+[Round "2"]
+[White "White - f7 attacker"]
+[Black "Black - Scheveningen defender"]
+[Result "*"]
+[ECO "B87"]
+[Opening "Sicilian Defense, Sozin Variation"]
+[Annotator "Muse"]
+
+1. e4 {Claim the centre and open lines for the queen and bishop.}
+1... c5 {Sicilian Defense. Fight for d4 from the side and prepare the half-open c-file.}
+2. Nf3 {Develop and prepare d4, controlling e5 and d4.}
+2... d6 {Support e5 and e6 structures, open the bishop on c8, and control e5.}
+3. d4 {Open Sicilian. Break the centre open and gain space.}
+3... cxd4 {Black trades the flank c-pawn for White's central d-pawn and gains the half-open c-file.}
+4. Nxd4 {Centralise the knight on d4, attacking b5, c6, e6 and f5.}
+4... Nf6 {Develop and attack e4, forcing White to defend it.}
+5. Nc3 {Defend e4, develop, and control d5.}
+5... e6 {Scheveningen Variation. Goal: build the famous small centre with pawns on d6 and e6. These pawns control d5 and f5, open the bishop on f8, and give Black a solid but cramped position that can explode with d5 later.}
+6. Bc4 {Sozin Attack. Goal: put the bishop on c4 attacking f7, just like the Italian Game. Attack goal: Qf3, Qg3, Bh6 and f4 to f5, all aiming at f7, g7 and e6.}
+(6. g4 {Keres Attack. Goal: White immediately storms the kingside, threatening g5 to chase the knight on f6 and open lines toward Black's king before Black castles.} 6... h6 {Goal: Black stops g5 and gains a tempo, but weakens the g6 square and the kingside pawn shield.} 7. h4 {Goal: White continues the pawn storm, threatening h5 and g5 to tear open the kingside.} 7... Nc6 {Goal: Black develops and attacks the knight on d4, trying to trade attackers and prepare the central break d5.} 8. Rg1 {Goal: White puts the rook on the g-file, supporting g5 and preparing to open the file against Black's king.} 8... d5 {Goal: Black counterattacks in the centre, the standard Sicilian answer to a kingside pawn storm. Opening the centre exposes White's king and pieces.} 9. exd5 {Goal: White captures and opens the e-file and bishop diagonals.} 9... Nxd5 {Goal: Black recaptures with the knight and centralises it, attacking c3 and f4.} 10. Nxc6 {Goal: White trades knights to damage Black's structure and reduce counterplay.} 10... bxc6 {Goal: Black recaptures toward the centre, opening the b-file. Beginner lesson: the Keres Attack is sharp, but Black's d5 break is the move you must always calculate.})
+(6. Be2 {Classical Scheveningen approach. Goal: develop quietly, castle kingside, and build with f4, Be3 and Qd2 instead of sacrificing or storming immediately.} 6... Be7 {Goal: Black develops and prepares to castle, covering g5 and f6.} 7. O-O {Goal: White castles and prepares f4 to gain kingside space.} 7... O-O {Goal: Black castles behind the d6 and e6 pawn centre.} 8. f4 {Goal: White gains space, supports e5, and prepares f5 to attack e6, the base of Black's pawn chain.} 8... Nc6 {Goal: Black develops and attacks the knight on d4, preparing d5 or e5 central breaks.} 9. Be3 {Goal: White develops, supports the knight on d4, and eyes a7 and c5 along the diagonal.} 9... a6 {Goal: Black stops Nb5 and prepares b5 queenside expansion, the standard Scheveningen counterplay.} 10. a4 {Goal: White stops b5 and gains queenside space. The game becomes a manoeuvring battle around d5, f5 and the c-file.})
+6... a6 {Goal: Black stops Nb5 and prepares b5 to chase the bishop on c4 away from the f7 diagonal.}
+7. Bb3 {Goal: White retreats the bishop before b5 kicks it, keeping it aimed at f7 from b3.}
+7... b5 {Goal: Black expands on the queenside, gains space, and prepares Bb7 and Rc8 pressure down the c-file toward c2.}
+8. O-O {Goal: White castles kingside and prepares Qf3 and f4, aiming at f7 and e6.}
+8... Be7 {Goal: Black develops and prepares to castle, covering g5 and f6 so White's queen and bishop cannot crash through immediately.}
+9. Qf3 {Goal: White's queen attacks f7 and b7, creating threats that force Black to defend carefully. The queen and bishop battery toward f7 is the heart of the Sozin Attack.}
+9... Qc7 {Goal: Black's queen defends the f7 area, eyes c2 down the c-file, and connects the rooks. The queen on c7 is the most typical Sicilian queen placement.}
+10. Qg3 {Goal: White's queen swings to g3, attacking g7 and e5 and preparing Bh6 to trade Black's kingside bishop and weaken the dark squares around the king.}
+10... O-O {Goal: Black castles, trusting the d6 and e6 pawns and the bishop on e7 to hold the kingside.}
+11. Bh6 {Goal: White attacks the g7 pawn and threatens to trade bishops, leaving Black's king with weak dark squares on g7, h6 and f6. Attack goal: Qxg7 ideas if Black is careless, and f4 to f5 to open the centre.}
+11... Ne8 {Goal: Black retreats the knight to e8, defending g7 and f6 and preparing f5 or d5 counterplay. End of this line: White attacks f7, g7 and e6; Black counterattacks with b4, Bb7, Rc8 and the freeing break d5. Beginner lesson: in the Scheveningen, Black's position looks cramped but the d5 break can free everything in one move, so White must keep pressure on d6 and e6.} *
+
+[Event "Sicilian Defense Chapter 3 - Classical and Richter-Rauzer Attack"]
+[Site "365Chess Sicilian Defense guide - beginner study notes"]
+[Date "2026.12.25"]
+[Round "3"]
+[White "White - Rauzer attacker"]
+[Black "Black - Classical defender"]
+[Result "*"]
+[ECO "B66"]
+[Opening "Sicilian Defense, Richter-Rauzer Variation"]
+[Annotator "Muse"]
+
+1. e4 {Claim the centre and open lines.}
+1... c5 {Sicilian Defense. Fight for d4 and prepare the half-open c-file.}
+2. Nf3 {Develop and prepare d4.}
+2... d6 {Support e5 and e6, open the bishop on c8, control e5.}
+3. d4 {Open Sicilian. Break the centre and gain space.}
+3... cxd4 {Black trades flank pawn for central pawn and gains the c-file.}
+4. Nxd4 {Centralise the knight, attacking b5, c6, e6 and f5.}
+4... Nf6 {Develop and attack e4.}
+5. Nc3 {Defend e4, develop, control d5.}
+5... Nc6 {Classical Sicilian. Goal: develop the knight to its natural square, attacking the knight on d4 and controlling e5 and d4. Black keeps options open for e6, e5 or g6 structures.}
+6. Bg5 {Richter-Rauzer Attack. Goal: pin the knight on f6 to the queen on d8 and pressure the kingside. Threat: e5 would break the pin open and attack the knight and d6 pawn at the same time.}
+6... e6 {Goal: Black blocks the pin diagonal, opens the bishop on f8, and builds the d6 and e6 centre. The knight on f6 is still pinned to the queen through e7.}
+7. Qd2 {Goal: White connects the rooks, prepares castling queenside, and eyes h6 and a5 along the diagonals.}
+7... a6 {Goal: Black stops Nb5 and prepares b5 queenside expansion against White's future queenside king.}
+8. O-O-O {Goal: White castles queenside, putting the rook on d1 against the d6 pawn. Opposite castling again means a pawn race: White pushes f4 and g4, Black pushes b5 and b4.}
+8... Bd7 {Goal: Black develops the bishop, connects the rooks, and prepares Rc8 and b5. The bishop on d7 also covers e6 and c6.}
+9. f4 {Goal: White gains kingside space, supports e5, and prepares f5 to attack e6 and open lines toward Black's king.}
+9... b5 {Goal: Black expands on the queenside, threatening b4 to chase the knight on c3 and open lines toward White's king on c1.}
+10. Bxf6 {Goal: White captures the pinned knight and damages Black's kingside pawn structure, forcing Black to recapture with the g-pawn and open the g-file.}
+10... gxf6 {Goal: Black recaptures toward the centre, opening the g-file for the rook on h8 but leaving doubled f-pawns and a weak king shelter.}
+11. Nxc6 {Goal: White trades the central knight to damage Black's structure further and open lines for the queen and bishops.}
+11... Bxc6 {Goal: Black recaptures with the bishop, which now eyes e4 and g2 along the long diagonal and helps defend the kingside.}
+12. Bd3 {Goal: White develops the bishop to d3, eyeing h7 and b5, and prepares Rhe1 and Kb1 to support the centre and king safety. End of this line: White attacks e6, f6 and h7; Black counterattacks with b4, Qa5, Rc8 and pressure on c2. Beginner lesson: Bxf6 in the Rauzer is not about winning material, it is about ruining Black's pawn shield so the kingside attack lands faster.} *
+
+[Event "Sicilian Defense Chapter 4 - Dragon and Yugoslav Attack"]
+[Site "365Chess Sicilian Defense guide - beginner study notes"]
+[Date "2026.12.25"]
+[Round "4"]
+[White "White - Yugoslav attacker"]
+[Black "Black - Dragon defender"]
+[Result "*"]
+[ECO "B78"]
+[Opening "Sicilian Defense, Dragon Variation, Yugoslav Attack"]
+[Annotator "Muse"]
+
+1. e4 {Claim the centre and open lines.}
+1... c5 {Sicilian Defense. Fight for d4 and prepare the half-open c-file.}
+2. Nf3 {Develop and prepare d4.}
+2... d6 {Support e5, open the bishop on c8, control e5.}
+3. d4 {Open Sicilian. Break the centre.}
+3... cxd4 {Black trades flank pawn for central pawn and gains the c-file.}
+4. Nxd4 {Centralise the knight, attacking b5, c6, e6 and f5.}
+4... Nf6 {Develop and attack e4.}
+5. Nc3 {Defend e4, develop, control d5.}
+5... g6 {Dragon Variation. Goal: prepare to fianchetto the bishop to g7, where it will attack along the long diagonal toward b2, d4 and e5. The pawn chain d6, e7, f7, g6 and h7 looks like a dragon, which gives the variation its name. Attack goal for Black: pressure on the c-file and long diagonal, plus the exchange sacrifice Rxc3 to ruin White's pawn structure.}
+6. Be3 {Yugoslav Attack begins. Goal: develop, support the knight on d4, and prepare Qd2, f3 and castling queenside for a kingside pawn storm.}
+(6. Be2 {Classical Dragon. Goal: develop quietly, castle kingside, and play positionally with Nb3, Bg5 and f4 instead of an all-out pawn storm.} 6... Bg7 {Goal: Black completes the fianchetto. The bishop on g7 is Black's best piece and must not be traded carelessly.} 7. O-O {Goal: White castles kingside and prepares f4 and Be3.} 7... O-O {Goal: Black castles behind the fianchetto bishop.} 8. Nb3 {Goal: White retreats the knight from d4 before Nc6 and Be6 chase it, eyeing a5 and c5.} 8... Nc6 {Goal: Black develops and attacks e5 and d4 squares, preparing Be6 and Rc8.} 9. Bg5 {Goal: White pins and pressures the knight on f6 and eyes e7, trying to trade Black's defenders.} 9... Be6 {Goal: Black develops, controls d5 and c4, and prepares Rc8 and Qc7 counterplay.} 10. Kh1 {Goal: White tucks the king away from the long diagonal and prepares f4 without allowing checks or pins.} 10... a5 {Goal: Black expands on the queenside, threatening a4 to chase the knight on b3 and gain space. This is the calm Dragon battle.})
+(6. f4 {Levenfish Attack. Goal: White gains kingside space and threatens e5 to blow open the centre before Black castles.} 6... Bg7 {Goal: Black completes the fianchetto and prepares to castle, ignoring the pawn push for now.} 7. e5 {Goal: White breaks in the centre, attacking the knight on f6 and pawn on d6 while Black's king is still in the middle.} 7... dxe5 {Goal: Black captures and opens the bishop on c8 diagonal and the d-file.} 8. fxe5 {Goal: White recaptures and attacks the knight on f6 with the pawn, gaining space.} 8... Nd5 {Goal: Black centralises the knight on d5, attacking c3 and f4 and blocking White's central expansion.} 9. Nxc6 {Goal: White trades knights to damage Black's pawn structure.} 9... bxc6 {Goal: Black recaptures toward the centre, opening the b-file for counterplay.} 10. Bc4 {Goal: White develops the bishop to c4, attacking f7 and eyeing the knight on d5 along the diagonal.} 10... Nb6 {Goal: Black retreats the knight to b6, attacking the bishop on c4 and eyeing a4.} 11. Bb3 {Goal: White retreats the bishop to b3, keeping it on the diagonal toward f7.} 11... Be6 {Goal: Black develops the bishop and challenges White's bishop on b3 along the diagonal. Beginner lesson: the Levenfish is sharp, but Black's central knight on d5 is the key defender, so White must challenge it with c4 later once the knight on c3 moves.})
+6... Bg7 {Goal: Black completes the fianchetto. The Dragon bishop on g7 attacks b2 and d4 and defends the king. White's whole Yugoslav plan is to trade this bishop with Bh6.}
+7. f3 {Goal: White supports e4, stops Ng4 attacking the bishop on e3, and prepares g4 and h4 pawn storm. This is the signature Yugoslav move.}
+7... O-O {Goal: Black castles behind the Dragon bishop. Now White knows exactly where the king lives and can aim every pawn at it.}
+8. Qd2 {Goal: White connects the rooks, prepares castling queenside, and eyes h6 along the diagonal for Bh6, the trade of Black's Dragon bishop.}
+8... Nc6 {Goal: Black develops and attacks the knight on d4, preparing Bd7, Rc8 and the exchange sacrifice on c3.}
+9. Bc4 {Goal: White puts the bishop on c4 attacking f7 and, importantly, controlling the c-file escape squares and eyeing the queenside. The bishop also leaves f1 so White can castle queenside.}
+9... Bd7 {Goal: Black develops, connects the rooks, and prepares Rc8. The bishop on d7 also covers e6 and c6.}
+10. O-O-O {Goal: White castles queenside, rook on d1 against d6. Opposite castling means a pawn race: White pushes h4 and g4, Black pushes Rc8, Ne5 and Qa5 and sacrifices on c3.}
+10... Rc8 {Goal: Black puts the rook on the half-open c-file, aiming at c2 and preparing Rxc3, the famous Dragon exchange sacrifice that ruins White's pawn structure and exposes the king.}
+11. Bb3 {Goal: White retreats the bishop from c4 before Ne5 and Rc4 ideas trap it, keeping it on the diagonal toward f7.}
+11... Ne5 {Goal: Black centralises the knight on e5, attacking c4, f3 and g4 and preparing Nc4 to attack White's queen and bishop.}
+12. h4 {Goal: White starts the pawn storm, threatening h5 to open the h-file against Black's king. Attack goal: h5, hxg6, Bh6 to trade the Dragon bishop, then Qh6 and mate threats on g7 and h7.}
+12... h5 {Goal: Black stops h5 by advancing the h-pawn, but this creates a target on h5 and weakens g6. End of this line: White plays Kb1, g4 to attack h5, and Bh6; Black plays Nc4, Qa5 and Rxc3 sacrifices. Beginner lesson: in the Dragon, if White trades the bishop on g7 and opens the h-file, Black is usually in trouble, so Black must counterattack on the queenside before that happens.} *
+
+[Event "Sicilian Defense Chapter 5 - Sveshnikov, Kalashnikov and the d5 Hole"]
+[Site "365Chess Sicilian Defense guide - beginner study notes"]
+[Date "2026.12.25"]
+[Round "5"]
+[White "White - d5 outpost attacker"]
+[Black "Black - Sveshnikov counterattacker"]
+[Result "*"]
+[ECO "B33"]
+[Opening "Sicilian Defense, Sveshnikov Variation"]
+[Annotator "Muse"]
+
+1. e4 {Claim the centre and open lines.}
+1... c5 {Sicilian Defense. Fight for d4 and prepare the c-file.}
+2. Nf3 {Develop and prepare d4.}
+2... Nc6 {Goal: develop and control d4 and e5. This move order allows the Sveshnikov, Kalashnikov, Accelerated Dragon and Rossolimo, so White must be ready for all of them.}
+3. d4 {Open Sicilian. Break the centre.}
+3... cxd4 {Black trades flank pawn for central pawn and gains the c-file.}
+4. Nxd4 {Centralise the knight, attacking b5, c6, e6 and f5.}
+4... Nf6 {Develop and attack e4.}
+(4... e5 {Kalashnikov and Lowenthal direction. Goal: Black immediately attacks the knight on d4 and gains central space, accepting a hole on d5 and a backward pawn on d6.} 5. Nb5 {Goal: White jumps the knight to b5, attacking d6 and c7. The knight looks exposed but it targets Black's weakest pawn.} 5... d6 {Goal: Black supports e5 and covers c7 and e7, accepting that d6 will be a long-term target.} 6. c4 {Goal: White builds the Maroczy Bind with pawns on c4 and e4, controlling d5 and stopping Black's freeing breaks b5 and d5.} 6... Be7 {Goal: Black develops and prepares to castle, covering g5 and f6 squares.} 7. N1c3 {Goal: White develops the queenside knight to c3, supporting e4 and d5. The notation means the knight from b1, because the knight on b5 could also go to c3.} 7... a6 {Goal: Black chases the knight on b5 away and prepares b5 expansion to break the Maroczy Bind.} 8. Na3 {Goal: White retreats the knight to a3, where it eyes b5 and c4 and will return via c2 to e3 or b4.} 8... Be6 {Goal: Black develops, controls d5 and c4, and prepares Rc8 and b5 counterplay. Beginner lesson: Black accepts weak d6 and d5 squares in exchange for active pieces and the b5 break.})
+5. Nc3 {Defend e4, develop, control d5.}
+5... e5 {Sveshnikov Variation. Goal: Black attacks the knight on d4 and gains central space, accepting a hole on d5 and a backward pawn on d6. Attack goal for Black: active pieces, f5 break, and pressure on e4 and f4. Attack goal for White: occupy d5 with a knight and pressure d6 forever.}
+6. Ndb5 {Goal: White jumps the knight from d4 to b5, attacking d6 and c7. This knight will be chased by a6, but it forces Black to weaken the queenside.}
+6... d6 {Goal: Black supports e5, covers c7, and accepts that d6 is backward and will need defending by pieces.}
+7. Bg5 {Goal: White pins the knight on f6 and pressures the kingside, threatening Bxf6 to damage Black's pawn structure and increase control of d5.}
+7... a6 {Goal: Black chases the knight on b5 away and prepares b5 expansion to gain queenside space and attack White's knight on c3 later.}
+8. Na3 {Goal: White retreats the knight to a3, where it will return via c2 to e3, b4 or d4. Beginner point: knights on the edge are not always bad if they have a clear route back.}
+8... b5 {Goal: Black expands, gains space, and threatens b4 to chase the knight on c3 and open lines toward White's queenside.}
+9. Nd5 {Key move. Goal: White occupies the d5 hole with a knight. No Black pawn can chase it because the c-pawn and e-pawn have both moved past d5. The knight attacks f6, c7, e7 and b4 and cramps Black's whole position.}
+9... Be7 {Goal: Black develops and prepares to castle, covering g5 and f6 and challenging White's bishop.}
+10. Bxf6 {Goal: White captures the knight on f6 to increase control of d5 and damage Black's ability to challenge the outpost.}
+10... Bxf6 {Goal: Black recaptures with the bishop, which now eyes b2 and d4 along the diagonal and helps defend d6 and e5.}
+11. c3 {Goal: White supports a future Nc2 and d4 ideas, controls b4 and d4, and stops Black's knight or bishop landing on b4.}
+11... O-O {Goal: Black castles and prepares f5, the key Sveshnikov break that attacks e4 and opens lines for Black's bishops.}
+12. Nc2 {Goal: White reroutes the knight from a3 to c2, heading for e3 or b4, where it will pressure d5, f5 and the queenside.}
+12... Bg5 {Goal: Black challenges White's bishop on c1 and eyes e3 and c1 squares, preparing f5 counterplay. End of this line: White pressures d6 and occupies d5; Black breaks with f5 and attacks e4. Beginner lesson: the Sveshnikov is a trade of weaknesses, d5 and d6 for Black against e4 and f4 targets for White, and the side that understands the pawn breaks wins.} *
+
+[Event "Sicilian Defense Chapter 6 - Accelerated Dragon and Maroczy Bind"]
+[Site "365Chess Sicilian Defense guide - beginner study notes"]
+[Date "2026.12.25"]
+[Round "6"]
+[White "White - Maroczy Bind player"]
+[Black "Black - Accelerated Dragon defender"]
+[Result "*"]
+[ECO "B39"]
+[Opening "Sicilian Defense, Accelerated Dragon, Maroczy Bind"]
+[Annotator "Muse"]
+
+1. e4 {Claim the centre and open lines.}
+1... c5 {Sicilian Defense. Fight for d4 and prepare the c-file.}
+2. Nf3 {Develop and prepare d4.}
+2... Nc6 {Develop and control d4 and e5.}
+(2... g6 {Hyper-Accelerated Dragon. Goal: Black fianchettoes immediately without committing the knight to c6, keeping options open for d6, Nc6 or d5 breaks.} 3. d4 {Goal: White breaks in the centre before Black finishes the fianchetto.} 3... cxd4 {Goal: Black captures and gains the half-open c-file.} 4. Nxd4 {Goal: White centralises the knight, attacking b5, c6, e6 and f5.} 4... Bg7 {Goal: Black completes the fianchetto. The bishop on g7 attacks d4 and b2 along the long diagonal.} 5. c4 {Goal: White builds the Maroczy Bind, pawns on c4 and e4 controlling d5.} 5... Nf6 {Goal: Black develops and attacks e4, forcing White to defend it.} 6. Nc3 {Goal: White defends e4, develops, and controls d5.} 6... O-O {Goal: Black castles behind the fianchetto bishop.} 7. Be3 {Goal: White develops, supports the knight on d4, and eyes a7 and c5.} 7... Nc6 {Goal: Black finally develops the knight to c6, transposing toward the Accelerated Dragon Maroczy positions.})
+3. d4 {Open Sicilian. Break the centre.}
+3... cxd4 {Black trades flank pawn for central pawn and gains the c-file.}
+4. Nxd4 {Centralise the knight, attacking b5, c6, e6 and f5.}
+4... g6 {Accelerated Dragon. Goal: Black fianchettoes quickly without playing d6 first, saving a tempo compared with the normal Dragon. The saved tempo matters because Black can play d5 in one move in some lines, breaking White's centre before the Yugoslav Attack setup works.}
+5. c4 {Maroczy Bind. Goal: White puts pawns on c4 and e4, which together control d5 and stop Black's freeing breaks d5 and b5. Attack goal: squeeze Black slowly, trade pieces, and use the space advantage in the endgame.}
+5... Bg7 {Goal: Black completes the fianchetto. The bishop on g7 attacks d4 and b2 and defends the king.}
+6. Nc3 {Goal: White defends e4, develops, and controls d5, reinforcing the Maroczy Bind.}
+6... Nf6 {Goal: Black develops and attacks e4, forcing White to defend it with Be3 or f3 ideas.}
+7. Be3 {Goal: White develops, supports the knight on d4, and eyes a7 and c5. The bishop also stops Black's knight landing on g4 in some lines.}
+7... O-O {Goal: Black castles behind the fianchetto bishop and prepares d6, Bd7 and Rc8 counterplay.}
+8. Be2 {Goal: White develops quietly, prepares to castle, and covers g4 and f3 squares.}
+8... d6 {Goal: Black supports e5 ideas, opens the bishop on c8, and prepares Bd7 and Rc8. The pawn on d6 is solid but can become a target if White plays c5 later.}
+9. O-O {Goal: White castles kingside. In Maroczy positions White usually castles short and squeezes, rather than storming with pawns.}
+9... Bd7 {Goal: Black develops, connects the rooks, and prepares Rc8 and Nxd4 trades to free the position.}
+10. Qd2 {Goal: White connects the rooks, eyes h6 for a possible Bh6 trade of the Dragon bishop, and supports Rad1 pressure on d6.}
+10... Nxd4 {Goal: Black trades the knight on c6 for White's central knight, freeing space and opening the c-file and long diagonal for Black's pieces.}
+11. Bxd4 {Goal: White recaptures with the bishop, challenging Black's bishop on g7 along the diagonal and centralising a piece on d4.}
+11... Bc6 {Goal: Black develops the bishop to c6, attacking e4 along the diagonal and pressuring White's Maroczy pawn centre. End of this line: White squeezes with Rad1, b3, f3 and c5 breaks; Black counterattacks with Rc8, a5, Qa5 and the breaks b5 and d5. Beginner lesson: the Maroczy Bind is not an attack, it is a clamp. White stops Black's breaks and slowly improves every piece.} *
+
+[Event "Sicilian Defense Chapter 7 - Taimanov Kan and Pin Variations"]
+[Site "365Chess Sicilian Defense guide - beginner study notes"]
+[Date "2026.12.25"]
+[Round "7"]
+[White "White - central builder"]
+[Black "Black - flexible e6 defender"]
+[Result "*"]
+[ECO "B48"]
+[Opening "Sicilian Defense, Taimanov Variation"]
+[Annotator "Muse"]
+
+1. e4 {Claim the centre and open lines.}
+1... c5 {Sicilian Defense. Fight for d4 and prepare the c-file.}
+2. Nf3 {Develop and prepare d4.}
+2... e6 {Goal: Black opens the bishop on f8 and builds a flexible centre, keeping options for d6, d5, a6 and Nc6. This move order avoids the sharpest Najdorf and Dragon theory and leads to Kan, Taimanov, Four Knights and Pin variations.}
+3. d4 {Open Sicilian. Break the centre.}
+3... cxd4 {Black trades flank pawn for central pawn and gains the c-file.}
+4. Nxd4 {Centralise the knight, attacking b5, c6, e6 and f5.}
+4... Nc6 {Taimanov Variation. Goal: develop the knight naturally, attack the knight on d4, and keep options open for Qc7, a6, Nf6 and Bc5 or Bb4 bishop placements.}
+(4... a6 {Kan Variation. Goal: stop Nb5, prepare b5 queenside expansion, and keep the bishop options open for Bc5, Bb4 or Be7.} 5. Bd3 {Goal: White develops the bishop to d3, eyeing h7 and supporting e4, a typical Kan setup.} 5... Nf6 {Goal: Black develops and attacks e4, forcing White to defend it.} 6. O-O {Goal: White castles and prepares c4, Re1 and Nc3 to build the centre.} 6... d6 {Goal: Black supports e5 ideas and opens the bishop on c8, heading for a Hedgehog structure with pawns on a6, b6, d6 and e6.} 7. c4 {Goal: White builds a Maroczy-style bind with pawns on c4 and e4, controlling d5 and stopping Black's breaks.} 7... g6 {Goal: Black prepares to fianchetto the bishop to g7, pressuring d4 and e5 along the long diagonal.} 8. Nc3 {Goal: White defends e4, develops, and controls d5.} 8... Bg7 {Goal: Black completes the fianchetto. The bishop eyes d4 and b2 and defends the king.} 9. Be3 {Goal: White develops, supports the knight on d4, and eyes a7 and c5.} 9... O-O {Goal: Black castles. This Hedgehog position is solid and flexible; Black will break with b5 or d5 when White overextends.})
+(4... Nf6 {Pin Variation direction. Goal: Black develops and attacks e4, preparing Bb4 to pin White's knight on c3.} 5. Nc3 {Goal: White defends e4, develops, and controls d5.} 5... Bb4 {Pin Variation. Goal: Black pins the knight on c3 to the king and pressures e4, creating immediate tactical tension.} 6. e5 {Goal: White pushes the pawn, attacking the knight on f6 and opening lines while Black's bishop is exposed on b4.} 6... Nd5 {Goal: Black centralises the knight on d5, attacking c3 and f4 and blocking White's central expansion.} 7. Bd2 {Goal: White develops and breaks the pin by defending the knight on c3 with the bishop.} 7... Nxc3 {Goal: Black captures the knight to damage White's pawn structure and remove a defender of e4 and d5.} 8. bxc3 {Goal: White recaptures toward the centre, opening the b-file and supporting d4 ideas, but leaving pawns on c3 and c2 as targets.} 8... Be7 {Goal: Black retreats the bishop to safety and prepares to castle.} 9. Qg4 {Goal: White's queen attacks g7 and e6, creating kingside threats before Black castles.} 9... O-O {Goal: Black castles and trusts the pawn structure to hold. White must prove compensation for the damaged queenside pawns.} 10. Bd3 {Goal: White develops the bishop to d3, eyeing h7 and supporting e4. Attack goal: Qh5, Bh6 and e6 breaks against Black's king.})
+5. Nc3 {Defend e4, develop, control d5.}
+5... Qc7 {Goal: Black's queen eyes c2 down the c-file, supports e5 and d6 breaks, and connects the rooks. The queen on c7 is the heart of Taimanov and Kan counterplay.}
+6. Be3 {Goal: White develops, supports the knight on d4, and eyes a7 and c5. The bishop also prepares Qd2 and castling queenside in sharper lines.}
+6... a6 {Goal: Black stops Nb5 and prepares b5 queenside expansion, gaining space and threatening to chase White's pieces.}
+7. Bd3 {Goal: White develops the bishop to d3, eyeing h7 and supporting e4. This bishop often stays on d3 for the whole middlegame, aiming at Black's kingside.}
+7... Nf6 {Goal: Black develops and attacks e4, forcing White to defend it and preparing to castle.}
+8. O-O {Goal: White castles kingside in this line and prepares f4, Qe2 and Rad1 central pressure.}
+8... Ne5 {Goal: Black centralises the knight on e5, attacking the bishop on d3 and the squares c4, f3 and g4. Trading White's strong bishop is a key Taimanov idea.}
+9. h3 {Goal: White stops Ng4 from attacking the bishop on e3 and gives the king breathing room.}
+9... Bc5 {Goal: Black develops the bishop to c5, attacking f2 and the knight on d4 area, and prepares to castle. End of this line: White plays f4 to chase the knight on e5, Qe2 and Rad1; Black plays b5, Bb7, Rc8 and the d5 break. Beginner lesson: Taimanov and Kan positions are flexible, not passive. Black waits, expands with b5, and breaks in the centre with d5 when White commits.} *
+
+[Event "Sicilian Defense Chapter 8 - Alapin Variation Pawn Centre"]
+[Site "365Chess Sicilian Defense guide - beginner study notes"]
+[Date "2026.12.25"]
+[Round "8"]
+[White "White - Alapin centre builder"]
+[Black "Black - centre challenger"]
+[Result "*"]
+[ECO "B22"]
+[Opening "Sicilian Defense, Alapin Variation"]
+[Annotator "Muse"]
+
+1. e4 {Claim the centre and open lines.}
+1... c5 {Sicilian Defense. Fight for d4 and prepare the c-file.}
+2. c3 {Alapin Variation. Goal: White prepares d4 with pawn support, aiming for a big pawn centre on e4 and d4 instead of the Open Sicilian knight on d4. Attack goal: avoid Najdorf and Dragon theory, build the centre, and develop with Nf3, Bd3 and castling.}
+2... Nf6 {Goal: Black immediately attacks e4 and forces White to push e5 or defend, challenging the Alapin centre before it forms.}
+(2... d5 {Goal: Black strikes in the centre at once, attacking e4 and opening the queen and bishop lines.} 3. exd5 {Goal: White captures and opens the e-file and bishop diagonals.} 3... Qxd5 {Goal: Black recaptures with the queen, centralising her and attacking d4 ideas, but the queen can be chased with tempo by Nc3 or Na3 to b5.} 4. d4 {Goal: White builds the centre and attacks c5, opening lines for the bishops.} 4... Nf6 {Goal: Black develops and attacks e4 squares and d5, preparing to castle.} 5. Nf3 {Goal: White develops and controls d4 and e5, supporting the pawn centre.} 5... e6 {Goal: Black opens the bishop on f8 and builds a solid centre, preparing Be7 and castling.} 6. Na3 {Goal: White develops the knight to a3, heading for b5 where it will attack c7 and d4 and chase Black's queen.} 6... cxd4 {Goal: Black captures the central pawn and opens the c-file for counterplay.} 7. Nb5 {Goal: White jumps the knight to b5, attacking c7 and d4 and threatening Nc7 forks if Black is careless.} 7... Na6 {Goal: Black develops the knight to a6, defending c7 and b4 and stopping the fork.} 8. Nbxd4 {Goal: White recaptures on d4 with the knight from b5, centralising it. The notation means the b-knight, because the knight on f3 could also capture. White has active pieces and Black's queen is exposed.})
+3. e5 {Goal: White pushes the pawn, attacking the knight on f6 and gaining central space. The pawn on e5 cramps Black and opens the bishop on c1 diagonal.}
+3... Nd5 {Goal: Black centralises the knight on d5, attacking c3, e3, f4 and b4. This knight is strong but can be chased by c4 later.}
+4. d4 {Goal: White builds the pawn centre, attacking c5 and opening lines for the bishops. Now White has pawns on d4 and e5, a big space advantage if Black cannot break it.}
+4... cxd4 {Goal: Black captures the central pawn and opens the c-file, challenging White's centre before it becomes permanent.}
+5. Nf3 {Goal: White develops and controls d4 and e5, supporting the pawn centre and preparing to recapture on d4 with the c-pawn.}
+5... Nc6 {Goal: Black develops and attacks e5 and d4, adding pressure to White's centre.}
+6. cxd4 {Goal: White recaptures and restores the pawn centre on d4 and e5, opening the bishop on c1 diagonal toward a3 and g5.}
+6... d6 {Goal: Black attacks the e5 pawn and opens the bishop on c8, challenging White's space advantage. If White cannot hold e5, Black will equalise.}
+7. Bc4 {Goal: White develops the bishop to c4, attacking f7 and the knight on d5 along the diagonal. The bishop also supports d5 pawn pushes.}
+7... Nb6 {Goal: Black retreats the knight from d5 to b6, attacking the bishop on c4 and gaining a tempo.}
+8. Bb3 {Goal: White retreats the bishop to b3, keeping it on the diagonal toward f7 and eyeing d5 and e6.}
+8... dxe5 {Goal: Black captures the e5 pawn and opens the centre, challenging White's space advantage and opening the queen and bishop lines.}
+9. d5 {Goal: White pushes the pawn, attacking the knight on c6 and gaining space. The pawn on d5 cramps Black and opens the bishop on c1 diagonal.}
+9... Na5 {Goal: Black retreats the knight to a5, attacking the bishop on b3 and preparing c4 or Nc4 counterplay. End of this line: White has space and the d5 pawn; Black has active knights and will attack d5 with e6 and c6 breaks. Beginner lesson: in the Alapin, White's centre is strong only if it keeps moving forward or is supported by pieces. If Black breaks it with d6, e6 and c5, the position equalises.} *
+
+[Event "Sicilian Defense Chapter 9 - Closed Sicilian and Grand Prix Attack"]
+[Site "365Chess Sicilian Defense guide - beginner study notes"]
+[Date "2026.12.25"]
+[Round "9"]
+[White "White - kingside attacker"]
+[Black "Black - fianchetto defender"]
+[Result "*"]
+[ECO "B25"]
+[Opening "Sicilian Defense, Closed Variation"]
+[Annotator "Muse"]
+
+1. e4 {Claim the centre and open lines.}
+1... c5 {Sicilian Defense. Fight for d4 and prepare the c-file.}
+2. Nc3 {Closed Sicilian. Goal: White develops and delays d4, avoiding Open Sicilian theory. The plan is a kingside attack with g3, Bg2, d3, f4 and Nf3, or the sharper Grand Prix with f4 immediately.}
+2... Nc6 {Goal: Black develops and controls d4 and e5, preparing g6 fianchetto or e6 structures.}
+3. g3 {Goal: White prepares to fianchetto the bishop to g2, where it will attack along the long diagonal toward b7 and d5 and support e4.}
+(3. f4 {Grand Prix Attack. Goal: White immediately gains kingside space, supports e5, and prepares f5, Nf3, Bc4 and Qe1 to h4 for a fast kingside attack.} 3... g6 {Goal: Black prepares to fianchetto the bishop to g7, defending the kingside and pressuring d4 and b2.} 4. Nf3 {Goal: White develops and controls d4 and e5, supporting the f4 pawn push ideas.} 4... Bg7 {Goal: Black completes the fianchetto. The bishop defends the king and attacks the long diagonal.} 5. Bc4 {Goal: White puts the bishop on c4 attacking f7, combining Grand Prix pawn pushes with Italian-style f7 pressure.} 5... e6 {Goal: Black blocks the bishop's diagonal to f7 and opens the bishop on f8, building a solid centre.} 6. O-O {Goal: White castles and prepares d3, Qe1 and f5 kingside attack.} 6... Nge7 {Goal: Black develops the knight to e7, supporting d5 and f5 squares and preparing to castle.} 7. d3 {Goal: White supports e4, opens the bishop on c1, and prepares Qe1 to h4.} 7... O-O {Goal: Black castles behind the fianchetto bishop.} 8. Qe1 {Key Grand Prix move. Goal: White's queen heads to h4 along the diagonal, where she will attack h7 and support f5 and Bh6 ideas.} 8... d5 {Goal: Black counterattacks in the centre, attacking the bishop on c4 and pawn on e4. Central breaks are the standard answer to Grand Prix pawn storms.} 9. Bb3 {Goal: White retreats the bishop to b3, keeping it on the diagonal toward f7.} 9... dxe4 {Goal: Black captures in the centre and opens lines, challenging White's attack before it lands.} 10. dxe4 {Goal: White recaptures and keeps a pawn on e4, opening the bishop on c1 diagonal. Attack goal: Qh4, f5, Bh6 to trade the Dragon-style bishop, and Ng5 ideas against h7 and f7.})
+3... g6 {Goal: Black prepares to fianchetto the bishop to g7, defending the kingside and pressuring the long diagonal.}
+4. Bg2 {Goal: White completes the fianchetto. The bishop on g2 supports e4, attacks b7 and d5, and defends the king after castling.}
+4... Bg7 {Goal: Black completes the fianchetto, mirroring White. Both bishops on the long diagonal will fight for d4, e5 and b7 squares.}
+5. d3 {Goal: White supports e4, opens the bishop on c1, and prepares f4 kingside expansion.}
+5... d6 {Goal: Black supports e5 ideas, opens the bishop on c8, and prepares e6 and Nge7 development.}
+6. f4 {Goal: White gains kingside space, supports e5, and prepares f5 to attack Black's kingside pawn chain and open lines toward the king.}
+6... e6 {Goal: Black opens the bishop on f8, controls f5 and d5, and prepares Nge7 and castling. The pawn on e6 stops f5 from opening the position too easily.}
+7. Nf3 {Goal: White develops and controls d4 and e5, supporting the f4 push and preparing to castle.}
+7... Nge7 {Goal: Black develops the knight to e7, supporting d5 and f5 squares and preparing to castle. The notation means the g-knight, because the knight on c6 could also go to e7.}
+8. O-O {Goal: White castles behind the fianchetto bishop and prepares Be3, Qd2 and f5 attack.}
+8... O-O {Goal: Black castles behind the fianchetto bishop. Both kings are on the same side, so the attack will be slower and based on pawn breaks f5 and d5.}
+9. Be3 {Goal: White develops, supports d4 ideas, and eyes a7 and c5 along the diagonal. The bishop also prepares Qd2 and Bh6 trades.}
+9... Nd4 {Goal: Black centralises the knight on d4, attacking f3, c2, e2 and b3. This knight is a strong outpost because White's e-pawn and c-pawn do not control d4 easily. End of this line: White attacks with f5, Qd2, Bh6 and Rae1; Black counterattacks with d5, Rb8, b5 and pressure on c2. Beginner lesson: Closed Sicilian attacks are slower than Open Sicilian attacks, so piece placement and the f5 break timing matter more than sacrifices.} *
+
+[Event "Sicilian Defense Chapter 10 - Rossolimo and Moscow Anti-Sicilians"]
+[Site "365Chess Sicilian Defense guide - beginner study notes"]
+[Date "2026.12.25"]
+[Round "10"]
+[White "White - anti-Sicilian player"]
+[Black "Black - structure defender"]
+[Result "*"]
+[ECO "B31"]
+[Opening "Sicilian Defense, Rossolimo Variation"]
+[Annotator "Muse"]
+
+1. e4 {Claim the centre and open lines.}
+1... c5 {Sicilian Defense. Fight for d4 and prepare the c-file.}
+2. Nf3 {Develop and prepare d4 or Bb5 anti-Sicilian ideas.}
+2... Nc6 {Goal: Black develops and controls d4 and e5, inviting the Open Sicilian or Rossolimo.}
+(2... d6 {Moscow Variation direction. Goal: Black supports e5 and opens the bishop on c8, inviting Bb5 check anti-Sicilian play.} 3. Bb5+ {Moscow Variation. Goal: White gives check with the bishop, forcing Black to block with Bd7 or Nc6 and creating structural imbalances without entering Open Sicilian theory.} 3... Bd7 {Goal: Black blocks the check and offers to trade bishops, simplifying the position.} 4. Bxd7+ {Goal: White captures with check, forcing Black's queen to recapture and lose time.} 4... Qxd7 {Goal: Black recaptures with the queen, centralising her but exposing her to tempo gains from c4 and Nc3.} 5. c4 {Goal: White builds a Maroczy-style bind with pawns on c4 and e4, controlling d5 and stopping Black's freeing breaks.} 5... Nc6 {Goal: Black develops and attacks e5 and d4 squares, preparing g6 fianchetto.} 6. Nc3 {Goal: White defends e4, develops, and controls d5, reinforcing the bind.} 6... g6 {Goal: Black prepares to fianchetto the bishop to g7, pressuring d4 and b2 along the long diagonal.} 7. d4 {Goal: White breaks in the centre now that the bind is established, attacking c5 and opening lines.} 7... cxd4 {Goal: Black captures and opens the c-file for counterplay.} 8. Nxd4 {Goal: White recaptures and centralises the knight, attacking b5, c6, e6 and f5.} 8... Bg7 {Goal: Black completes the fianchetto. White has space and the bind; Black has the bishop pair potential and c-file counterplay.})
+3. Bb5 {Rossolimo Variation. Goal: White develops the bishop with pressure on the knight on c6, threatening to trade it and damage Black's pawn structure with doubled c-pawns. Attack goal: avoid Open Sicilian theory, create structural weaknesses, and build a Maroczy-style centre with c3 and d4.}
+3... g6 {Goal: Black prepares to fianchetto the bishop to g7, defending the kingside and pressuring the long diagonal. Black avoids early pawn structure damage by not allowing Bxc6 on favourable terms yet.}
+4. O-O {Goal: White castles and prepares c3 and d4 central expansion, keeping the bishop on b5 as a threat.}
+4... Bg7 {Goal: Black completes the fianchetto. The bishop defends the king and attacks d4 and b2.}
+5. c3 {Goal: White prepares d4 with pawn support, aiming for a pawn centre on d4 and e4 similar to the Alapin but with pieces already developed.}
+5... Nf6 {Goal: Black develops and attacks e4, forcing White to defend it with Re1.}
+6. Re1 {Goal: White defends e4 with the rook and prepares d4, putting pressure on the e-file if the centre opens.}
+6... O-O {Goal: Black castles behind the fianchetto bishop and prepares d6 and e5 counterplay.}
+7. h3 {Goal: White stops Bg4 pinning ideas and Ng4 jumps, giving the king breathing room before expanding in the centre.}
+7... d6 {Goal: Black supports e5 ideas, opens the bishop on c8, and prepares e5 central counterplay.}
+8. d4 {Goal: White breaks in the centre, attacking c5 and opening lines for the bishops and rook on e1.}
+8... cxd4 {Goal: Black captures and opens the c-file, challenging White's centre.}
+9. cxd4 {Goal: White recaptures and keeps a pawn centre on d4 and e4, opening the bishop on c1 diagonal.}
+9... d5 {Goal: Black counterattacks in the centre, attacking e4 and opening the bishop on c8. This is the standard Sicilian freeing break.}
+10. e5 {Goal: White pushes the pawn, attacking the knight on f6 and gaining space. The pawn on e5 cramps Black and opens the bishop on c1 diagonal.}
+10... Ne4 {Goal: Black centralises the knight on e4, attacking c3, d2, f2 and g3. This knight is strong but can be challenged by Nc3.}
+11. Nc3 {Goal: White develops and attacks the knight on e4, forcing Black to capture or retreat.}
+11... Nxc3 {Goal: Black captures to damage White's pawn structure and remove an attacker.}
+12. bxc3 {Goal: White recaptures toward the centre, opening the b-file and supporting d4, but leaving pawns on c3 and c2 as targets. End of this line: White has space and central pawns; Black has the c-file, bishop on g7, and pressure on c3 and d4. Beginner lesson: Rossolimo and Moscow are not about mate attacks, they are about structure, space and avoiding Black's favourite Open Sicilian preparation.} *
+
+[Event "Sicilian Defense Chapter 11 - Smith-Morra Gambit"]
+[Site "365Chess Sicilian Defense guide - beginner study notes"]
+[Date "2026.12.25"]
+[Round "11"]
+[White "White - Morra gambit attacker"]
+[Black "Black - gambit defender"]
+[Result "*"]
+[ECO "B21"]
+[Opening "Sicilian Defense, Smith-Morra Gambit"]
+[Annotator "Muse"]
+
+1. e4 {Claim the centre and open lines.}
+1... c5 {Sicilian Defense. Fight for d4 and prepare the c-file.}
+2. d4 {Smith-Morra Gambit begins. Goal: White immediately breaks in the centre and offers a pawn for rapid development and open lines. Attack goal: Bc4 against f7, Nf3, Nc3, Qe2, Rd1 against d6, and Rac1 down the c-file.}
+2... cxd4 {Goal: Black captures the central pawn and opens the c-file, accepting the gambit challenge.}
+3. c3 {Goal: White offers a second pawn to open the c-file and d-file and develop with tempo. If Black takes, White recaptures with the knight and gets every piece out quickly.}
+3... dxc3 {Smith-Morra Gambit Accepted. Goal: Black takes the pawn and stays material up, but White will gain a big lead in development and open lines against d6 and f7.}
+(3... d5 {Declined direction. Goal: Black counterattacks in the centre instead of taking the pawn, opening the queen and bishop lines.} 4. exd5 {Goal: White captures and opens the e-file and bishop diagonals.} 4... Qxd5 {Goal: Black recaptures with the queen, centralising her and attacking d4 ideas.} 5. cxd4 {Goal: White recaptures and keeps a pawn centre, opening the bishop on c1 diagonal.} 5... Nc6 {Goal: Black develops and attacks d4 and e5 squares, pressuring White's centre.} 6. Nf3 {Goal: White develops and controls d4 and e5, supporting the pawn centre.} 6... e6 {Goal: Black opens the bishop on f8 and builds a solid centre. The game transposes toward Alapin-style positions where White has space but no gambit attack.})
+4. Nxc3 {Goal: White recaptures with the knight and develops, controlling d5 and e4. White is a pawn down but every minor piece will come out with tempo.}
+4... Nc6 {Goal: Black develops and controls d4 and e5, preparing d6 and e6 solid structure to survive the gambit.}
+5. Nf3 {Goal: White develops and controls d4 and e5, preparing Bc4 against f7.}
+5... d6 {Goal: Black supports e5 ideas, opens the bishop on c8, and creates the d6 pawn that White will target with Rd1 for the rest of the opening.}
+6. Bc4 {Goal: White puts the bishop on c4 attacking f7, the weak square near Black's king. This is the Morra bishop, and Black must watch Bxf7 sacrifices if the king stays in the centre.}
+6... e6 {Goal: Black blocks the bishop's diagonal to f7 and opens the bishop on f8, building a solid pawn centre.}
+7. O-O {Goal: White castles and prepares Qe2, Rd1 and Rac1, bringing every piece to an open file.}
+7... Nf6 {Goal: Black develops and attacks e4, preparing to castle and challenge White's centre.}
+8. Qe2 {Goal: White's queen supports e4, connects the rooks, and eyes a6 and h5 along the diagonals. The queen on e2 also prepares Rd1 without blocking the rook.}
+8... Be7 {Goal: Black develops and prepares to castle, covering g5 and f6 squares.}
+9. Rd1 {Goal: White puts the rook on the d-file, directly attacking the d6 pawn. This is the main Morra target: if d6 falls, Black's centre collapses.}
+9... e5 {Goal: Black strikes in the centre, attacking d4 and f4 squares and opening the bishop on c8. The pawn on e5 also blocks White's bishop on c4 diagonal ideas and gains space.}
+10. Be3 {Goal: White develops, supports d4 ideas, and eyes a7 and c5. The bishop also prepares Rac1 and Nd5 jumps.}
+10... O-O {Goal: Black castles and finally gets the king safe. White must now prove compensation for the pawn with pressure on d6, c-file play and Nd5 outposts.}
+11. Rac1 {Goal: White puts the second rook on the c-file, completing the Morra setup: rooks on c1 and d1, bishop on c4 against f7, queen on e2, knights ready for Nd5 and Nb5. End of this line: White attacks d6, c6 and f7; Black counterattacks with a6, b5, Bb7 and trades to reach an endgame a pawn up. Beginner lesson: in gambits, do not grab material back immediately. Develop every piece to an open file first, then the tactics appear by themselves.} *
+
+[Event "Sicilian Defense Chapter 12 - Sidelines O'Kelly Nimzowitsch and 2.g3"]
+[Site "365Chess Sicilian Defense guide - beginner study notes"]
+[Date "2026.12.25"]
+[Round "12"]
+[White "White - flexible builder"]
+[Black "Black - sideline defender"]
+[Result "*"]
+[ECO "B20"]
+[Opening "Sicilian Defense, O'Kelly Variation"]
+[Annotator "Muse"]
+
+1. e4 {Claim the centre and open lines.}
+1... c5 {Sicilian Defense. Fight for d4 and prepare the c-file.}
+2. Nf3 {Develop and prepare d4 or anti-Sicilian Bb5 ideas.}
+(2. g3 {Quiet anti-Sicilian. Goal: White prepares to fianchetto the bishop to g2, control d5 and b7, and avoid all Open Sicilian theory.} 2... d5 {Goal: Black counterattacks in the centre immediately, attacking e4 and opening the queen and bishop lines before White fianchettoes.} 3. exd5 {Goal: White captures and opens the e-file and bishop diagonals.} 3... Qxd5 {Goal: Black recaptures with the queen, centralising her and attacking d4 ideas.} 4. Nf3 {Goal: White develops and controls d4 and e5, preparing Bg2 and castling.} 4... Nc6 {Goal: Black develops and attacks e5 and d4 squares, pressuring White's centre.} 5. Bg2 {Goal: White completes the fianchetto. The bishop attacks b7 and d5 and supports e4 ideas.} 5... e5 {Goal: Black gains central space and opens the bishop on f8, building a pawn centre on c5 and e5.} 6. O-O {Goal: White castles behind the fianchetto bishop and prepares d3 and c3 central play.} 6... Be6 {Goal: Black develops, controls d5 and c4, and prepares to castle queenside or kingside depending on White's setup.} 7. d3 {Goal: White supports e4 ideas, opens the bishop on c1, and prepares c3 and d4 central break. Beginner lesson: 2.g3 is slow but solid; White aims for a Maroczy-style squeeze rather than a mating attack.})
+2... a6 {O'Kelly Variation. Goal: Black stops Nb5, prepares b5 queenside expansion, and keeps options open for d6, e6, d5 or Nc6 structures. This early a6 is useful in many Sicilians because b5 expansion and Nb5 prevention matter everywhere.}
+(2... Nf6 {Nimzowitsch Variation. Goal: Black immediately attacks e4 and provokes e5, creating imbalanced pawn structures and knight manoeuvres.} 3. e5 {Goal: White pushes the pawn, attacking the knight on f6 and gaining central space.} 3... Nd5 {Goal: Black centralises the knight on d5, attacking c3, e3, f4 and b4.} 4. Nc3 {Goal: White develops and attacks the knight on d5, forcing Black to capture or retreat.} 4... e6 {Goal: Black opens the bishop on f8 and supports the knight on d5, building a solid centre.} 5. Nxd5 {Goal: White captures the central knight to damage Black's structure and open lines.} 5... exd5 {Goal: Black recaptures toward the centre, opening the bishop on f8 diagonal and creating a pawn centre on c5 and d5.} 6. d4 {Goal: White breaks in the centre, attacking c5 and opening lines for the bishops.} 6... Nc6 {Goal: Black develops and attacks e5 and d4 squares, pressuring White's centre.} 7. dxc5 {Goal: White captures the c5 pawn and opens the d-file and bishop diagonals, gaining space.} 7... Bxc5 {Goal: Black recaptures with the bishop, developing it to c5 where it attacks f2.} 8. Qxd5 {Goal: White captures the d5 pawn with the queen, centralising her and attacking f7 and c6 ideas.} 8... d6 {Goal: Black attacks the e5 pawn and opens the bishop on c8, challenging White's space advantage. Beginner lesson: the Nimzowitsch is provocative; Black gives White space, then attacks the pawn centre with d6, Nc6 and Bc5.})
+3. c3 {Goal: White prepares d4 with pawn support, Alapin-style, avoiding the sharpest O'Kelly Open Sicilian lines where a6 helps Black expand with b5.}
+3... d5 {Goal: Black strikes in the centre, attacking e4 and opening the queen and bishop lines before White builds the pawn centre.}
+4. exd5 {Goal: White captures and opens the e-file and bishop diagonals.}
+4... Qxd5 {Goal: Black recaptures with the queen, centralising her and attacking d4 ideas. The queen can be chased later with Nc3 or Na3 to b5, but a6 already stops Nb5, which is the point of the O'Kelly move order.}
+5. d4 {Goal: White builds the centre and attacks c5, opening lines for the bishops.}
+5... Nf6 {Goal: Black develops and attacks e4 squares and d5, preparing to castle.}
+6. Be2 {Goal: White develops quietly, prepares to castle, and covers g4 and f3 squares.}
+6... e6 {Goal: Black opens the bishop on f8 and builds a solid centre, preparing Be7 and castling.}
+7. O-O {Goal: White castles and prepares Be3, c4 and Nc3 central pressure.}
+7... Nc6 {Goal: Black develops and attacks d4 and e5 squares, pressuring White's centre.}
+8. Be3 {Goal: White develops, supports d4, and eyes a7 and c5 along the diagonal.}
+8... cxd4 {Goal: Black captures the central pawn and opens the c-file for counterplay.}
+9. cxd4 {Goal: White recaptures and keeps a pawn centre, opening the bishop on c1 diagonal. End of this chapter and the Sicilian file: sidelines like O'Kelly, Nimzowitsch and 2.g3 are about move-order tricks. Beginner rule for all Sicilians: identify the pawn structure first, d6 and e6, d6 and e5, Maroczy c4 and e4, or Alapin d4 and e5, then choose the plan that attacks the weakest pawn and occupies the weakest square.} *
