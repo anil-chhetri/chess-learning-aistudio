@@ -21,3 +21,51 @@
 [Opening "Sicilian Defense, Dragon, Yugoslav Attack"]
 
 1. e4 {Claim the centre.} c5 {Sicilian: fight for d4 and prepare the c-file.} 2. Nf3 {Develop and prepare d4.} d6 {Support e5, open Bc8, control e5.} 3. d4 {Open the centre.} cxd4 {Trade flank pawn for central pawn.} 4. Nxd4 {Centralise the knight.} Nf6 {Attack e4.} 5. Nc3 {Defend e4 and control d5.} g6 {Dragon: prepare Bg7 fianchetto on the long diagonal toward b2/d4.} 6. Be3 {Yugoslav Attack: support Nd4, prepare Qd2, f3 and O-O-O pawn storm.} Bg7 {Dragon bishop: defends the king and attacks b2/d4. White wants to trade it with Bh6.} 7. f3 {Support e4, stop Ng4, prepare g4/h4 storm.} O-O {Castle behind the Dragon bishop; White now knows where to aim.} 8. Qd2 {Connect rooks, prepare O-O-O, eye h6 for Bh6.} Nc6 {Develop and attack Nd4, prepare Bd7/Rc8 and Rxc3 ideas.} 9. Bc4 {Attack f7 and control queenside squares; clear f1 for castling long.} Bd7 {Develop, connect rooks, prepare Rc8.} 10. O-O-O {Castle queenside; rook on d1 pressures d6. Opposite castling means a pawn race.} Rc8 {Rook on the half-open c-file, aiming at c2 and preparing Rxc3.} 11. Bb3 {Retreat before Ne5/Rc4 trap the bishop; keep aiming at f7.} Ne5 {Centralise, attack c4/f3/g4, prepare Nc4.} 12. h4 {Start the storm: h5 will open the h-file against Black's king.} h5 {Stop h5, but create a target on h5 and weaken g6.} 13. Kb1 {Tuck the king away from the c-file and prepare g4.} Nc4 {Attack Qd2 and Bb3; force a trade.} 14. Bxc4 {Capture the knight and remove an attacker.} Rxc4 {Recapture with the rook, now aiming at c3 and the White king.} 15. g4 {Attack h5 and open lines toward Black's king.} hxg4 {Capture and open the h-file area, but White gains tempi.} 16. h5 {Attack g6 and threaten hxg6 to tear open the king shelter.} Nxh5 {Capture the pawn and defend g7 area, but the knight is exposed.} 17. Bh6 {Attack Bg7, the Dragon bishop and king's main defender.} Bxh6 {Trade bishops; dark squares around Black's king weaken.} 18. Qxh6 {Queen attacks g7 and h5; mate ideas appear.} Rxc3 {Key trap move: exchange sacrifice. Remove Nc3 and force bxc3, tearing open Kb1's pawn shield.} 19. bxc3 {Forced recapture; the b-pawn leaves the king exposed.} Qc7 {Attack c3 and eye a5/a2. Lesson: in the Dragon, Black counterattacks the queenside king before White mates on the kingside.} *
+
+[Event "Sicilian Trap 3 - Sveshnikov d5 Outpost"]
+[Site "Beginner study notes"]
+[Date "2026.12.25"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[ECO "B33"]
+[Opening "Sicilian Defense, Sveshnikov Variation"]
+
+1. e4 {Claim the centre.} c5 {Sicilian: fight for d4.} 2. Nf3 {Develop and prepare d4.} Nc6 {Control d4/e5; allows Sveshnikov, Kalashnikov, Accelerated Dragon, Rossolimo.} 3. d4 {Open the centre.} cxd4 {Trade flank pawn for central pawn.} 4. Nxd4 {Centralise the knight.} Nf6 {Attack e4.} 5. Nc3 {Defend e4 and control d5.} e5 {Sveshnikov: attack Nd4 and gain space, accepting a hole on d5 and backward pawn on d6.} 6. Ndb5 {Jump to b5, attacking d6 and c7; force Black to weaken the queenside.} d6 {Support e5 and cover c7; d6 will need defending.} 7. Bg5 {Pin Nf6 and threaten Bxf6 to increase control of d5.} a6 {Chase Nb5 and prepare b5 expansion.} 8. Na3 {Retreat; knight returns via c2 to e3/b4.} b5 {Expand and threaten b4 to chase Nc3.} 9. Nd5 {Key move: occupy the d5 hole. No Black pawn can attack it because c- and e-pawns moved past d5. Knight attacks f6, c7, e7 and cramps Black.} Be7 {Develop, prepare O-O, cover g5/f6.} 10. Bxf6 {Trade to increase control of d5.} Bxf6 {Recapture; bishop eyes b2/d4 and defends d6/e5.} 11. c3 {Support the outpost, stop b4 ideas, prepare Nc2.} O-O {Castle and prepare f5 break against e4.} 12. Nc2 {Reroute Na3 toward e3/b4, pressuring d5/f5.} Bg5 {Challenge Bc1 and prepare f5. Lesson: White owns d5 and pressures d6; Black counterattacks e4 with f5.} *
+
+[Event "Sicilian Trap 4 - Sozin Bh6"]
+[Site "Beginner study notes"]
+[Date "2026.12.25"]
+[Round "4"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[ECO "B87"]
+[Opening "Sicilian Defense, Sozin Variation"]
+
+1. e4 {Claim the centre.} c5 {Sicilian: fight for d4.} 2. Nf3 {Develop and prepare d4.} d6 {Support e5/e6, open Bc8.} 3. d4 {Open the centre.} cxd4 {Trade flank pawn for central pawn.} 4. Nxd4 {Centralise the knight.} Nf6 {Attack e4.} 5. Nc3 {Defend e4 and control d5.} e6 {Scheveningen: small centre d6/e6 controls d5/f5 and opens Bf8.} 6. Bc4 {Sozin: bishop attacks f7 like the Italian Game; plan Qf3, Qg3, Bh6, f4-f5.} a6 {Stop Nb5 and prepare b5 to chase Bc4.} 7. Bb3 {Retreat before b5 kicks it; keep aiming at f7.} b5 {Expand queenside, prepare Bb7/Rc8 pressure on c2.} 8. O-O {Castle and prepare Qf3/f4 against f7/e6.} Be7 {Develop, prepare O-O, cover g5/f6.} 9. Qf3 {Queen attacks f7 and b7; queen+bishop battery toward f7 is the Sozin idea.} Qc7 {Defend f7 area, eye c2 down the c-file, connect rooks.} 10. Qg3 {Queen swings to g3, attacking g7/e5 and preparing Bh6.} O-O {Castle behind d6/e6 pawns and Be7.} 11. Bh6 {Key move: attack g7 and threaten to trade the kingside bishop, weakening dark squares. Qxg7+ would just lose the queen to Kxg7.} Ne8 {Retreat to defend g7/f6 and prepare f5/d5 counterplay.} 12. f4 {Next plan: f5 break against e6 while Black is tied to g7. Lesson: Sozin attacks f7 first, then g7, then e6; Black counterattacks with b4, Bb7, Rc8 and d5.} *
+
+[Event "Sicilian Trap 5 - Smith-Morra Rd1"]
+[Site "Beginner study notes"]
+[Date "2026.12.25"]
+[Round "5"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[ECO "B21"]
+[Opening "Sicilian Defense, Smith-Morra Gambit"]
+
+1. e4 {Claim the centre.} c5 {Sicilian: fight for d4.} 2. d4 {Morra Gambit: offer a pawn for rapid development and open lines; plan Bc4 vs f7, Qe2, Rd1 vs d6, Rac1.} cxd4 {Accept the central pawn and open the c-file.} 3. c3 {Offer a second pawn to open c- and d-files and develop with tempo.} dxc3 {Accepted: Black is a pawn up, White gets development and open lines.} 4. Nxc3 {Recapture and develop, controlling d5/e4.} Nc6 {Control d4/e5, prepare d6/e6 solid structure.} 5. Nf3 {Develop, control d4/e5, prepare Bc4.} d6 {Support e5, open Bc8; d6 becomes White's main target.} 6. Bc4 {Bishop attacks f7; Black must watch Bxf7 ideas if king stays central.} e6 {Block the f7 diagonal and open Bf8.} 7. O-O {Castle; prepare Qe2, Rd1, Rac1 to open files.} Nf6 {Develop, attack e4, prepare O-O.} 8. Qe2 {Support e4, connect rooks, eye a6/h5, clear d1 for the rook.} Be7 {Develop, prepare O-O, cover g5/f6.} 9. Rd1 {Key move: rook opposite backward d6 pawn. If d6 falls, Black's centre collapses.} e5 {Strike in the centre, attack d4/f4, open Bc8.} 10. Be3 {Develop, support d4 ideas, eye a7/c5, prepare Rac1/Nd5.} O-O {King safe; White must prove compensation with pressure, not material.} 11. Rac1 {Second rook to open c-file; Morra setup complete: rooks c1/d1, Bc4 vs f7, Qe2, Nd5/Nb5 next. Lesson: in gambits, develop to open files first; tactics appear by themselves.} *
+
+[Event "Sicilian Trap 6 - Alapin Nb5 Fork"]
+[Site "Beginner study notes"]
+[Date "2026.12.25"]
+[Round "6"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[ECO "B22"]
+[Opening "Sicilian Defense, Alapin Variation"]
+
+1. e4 {Claim the centre.} c5 {Sicilian: fight for d4.} 2. c3 {Alapin: prepare d4 with pawn support for a big e4/d4 centre; avoid Open Sicilian theory.} d5 {Strike in the centre, attack e4, open queen/bishop lines.} 3. exd5 {Capture and open e-file and bishop diagonals.} Qxd5 {Recapture with queen, centralise her, attack d4 ideas; queen can be chased with tempo.} 4. d4 {Build the centre, attack c5, open bishop lines.} Nf6 {Develop, attack d5/e4 squares, prepare O-O.} 5. Nf3 {Develop, control d4/e5, support the centre.} e6 {Open Bf8, build solid centre, prepare Be7/O-O.} 6. Na3 {Knight heads to b5 to attack c7/d4 and chase the queen.} cxd4 {Capture central pawn and open the c-file.} 7. Nb5 {Key move: attack c7 and d4 with tempo, threatening Nc7 fork ideas; force Black to defend c7.} Na6 {Defend c7 and b4, stop the fork.} 8. Nbxd4 {Recapture and centralise the knight; White is active, Black's queen is exposed.} Bc5 {Develop bishop, attack f2 and Nd4 along the diagonal.} 9. Be3 {Develop, support Nd4, eye a7/c5.} Bxd4 {Trade bishop for central knight to reduce White's activity.} 10. Bxd4 {Recapture and centralise bishop, eyeing g7/a7 diagonals.} e5 {Attack the bishop on d4 and gain central space, challenging White's centre.} 11. Be3 {Retreat bishop out of the pawn's attack, keep eyeing a7/c5 and support d4 ideas. Lesson: Alapin centre is strong if supported; Black breaks it with d6, e6, c5 and piece pressure.} *
