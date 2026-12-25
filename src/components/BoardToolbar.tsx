@@ -96,7 +96,7 @@ export function BoardToolbar({
               type="button"
               aria-pressed={sessionMode === 'test'}
               onClick={() => onChangeSessionMode('test')}
-              title="Test: No help, scored"
+              title="Test: Unassisted drill (on-demand Hint)"
               className={`inline-flex items-center gap-1.5 h-[28px] px-2.5 ds-text-label rounded-[8px] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-primary-700 ${
                 sessionMode === 'test'
                   ? 'bg-primary-700 text-white shadow-xs'

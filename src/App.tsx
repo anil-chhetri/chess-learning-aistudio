@@ -407,13 +407,12 @@ export default function App() {
   );
 
   const handleHint = useCallback(() => {
-    if (sessionMode !== 'practice') return;
     setDrill((prev) => {
       const hint = computeHintSquares(prev);
       if (!hint) return prev;
       return { ...prev, hintSquares: hint };
     });
-  }, [sessionMode]);
+  }, []);
 
   const handleResetDrill = useCallback(() => {
     setActiveTab('board');
@@ -539,14 +538,13 @@ export default function App() {
   const activeHintSquares =
     sessionMode === 'practice' && guidedMove
       ? { from: guidedMove.from, to: guidedMove.to }
-      : null;
+      : drill.hintSquares;
   const activeArrowMove =
     sessionMode === 'practice' && guidedMove
       ? { from: guidedMove.from, to: guidedMove.to }
-      : null;
+      : drill.hintSquares;
   const boardLocked = drill.status !== DRILL_STATES.USER_TURN;
-  const canHint =
-    drill.status === DRILL_STATES.USER_TURN && sessionMode === 'practice';
+  const canHint = drill.status === DRILL_STATES.USER_TURN;
   const canReset = Boolean(drill.variation);
 
   const activeVarKey =
@@ -789,7 +787,7 @@ export default function App() {
                     aria-label="Show hint"
                     title={
                       sessionMode === 'test'
-                        ? 'Test: Hints are disabled'
+                        ? 'Show hint for the current move'
                         : 'Practice: Highlight next move'
                     }
                   >
