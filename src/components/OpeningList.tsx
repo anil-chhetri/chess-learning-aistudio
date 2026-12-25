@@ -179,6 +179,12 @@ export function OpeningList({
                     )}
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5 ds-text-meta text-neutral-500 mt-1">
+                    {entry.path.startsWith('pgn/') && (
+                      <>
+                        <span className="font-semibold text-primary-700">PGN</span>
+                        <span aria-hidden="true">·</span>
+                      </>
+                    )}
                     <span className="capitalize">
                       {parsed.playerColor || 'unset'}
                     </span>
@@ -222,12 +228,9 @@ export function OpeningList({
                               : 'hover:bg-neutral-50 text-neutral-900'
                           }`}
                         >
-                          {/* Line 1: Bold move/name + Mastery Status Badge */}
-                          <div className="flex items-start justify-between gap-2">
-                            <span className="ds-text-body-bold text-neutral-900 whitespace-normal break-words">
-                              {display.primaryLabel}
-                            </span>
-                            {variation.valid && <StatusBadge status={status} />}
+                          {/* Line 1: Bold move/name */}
+                          <div className="ds-text-body-bold text-neutral-900 whitespace-normal break-words">
+                            {display.primaryLabel}
                           </div>
 
                           {/* Line 2: Regular grey nickname / context */}
@@ -235,13 +238,21 @@ export function OpeningList({
                             {display.nickname}
                           </div>
 
-                          {/* Line 3: Moves count & recorded mistakes */}
+                          {/* Line 3: Quiet unboxed metadata (moves · mastery · mistakes) */}
                           <div className="flex flex-wrap items-center gap-1.5 ds-text-meta font-mono-tabular text-neutral-500 mt-1">
                             <span>
                               {variation.valid
                                 ? `${variation.moves.length} moves`
                                 : 'Invalid line'}
                             </span>
+                            {variation.valid && (
+                              <>
+                                <span aria-hidden="true">·</span>
+                                <span className="font-sans">
+                                  <StatusBadge status={status} />
+                                </span>
+                              </>
+                            )}
                             {recordedMistakes > 0 && (
                               <>
                                 <span aria-hidden="true">·</span>

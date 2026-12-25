@@ -9,6 +9,7 @@ import {
   Copy,
   Download,
   FlipVertical2,
+  FolderPlus,
   RotateCcw,
   Undo2,
   Upload,
@@ -42,22 +43,43 @@ import {
   updateNodeComment,
   type NotebookSession,
 } from '../lib/notebookTree.ts';
+import {
+  deleteSavedPgn,
+  formatTitleFromFilename,
+  listSavedPgns,
+  loadSavedPgnContent,
+  triggerPgnDownload,
+  type SavedPgnEntry,
+} from '../lib/pgnLibrary.ts';
 import { playMoveSound } from '../lib/sound.ts';
 import { Button } from './Button.tsx';
 import { ChessBoard } from './ChessBoard.tsx';
 import { NotebookImportModal } from './NotebookImportModal.tsx';
 import { NotebookMoveTree } from './NotebookMoveTree.tsx';
+import { NotebookSaveModal } from './NotebookSaveModal.tsx';
+import { SavedPgnPanel } from './SavedPgnPanel.tsx';
 
 interface NotebookViewProps {
   muted: boolean;
   onToggleMute: () => void;
+  onPgnsChanged?: () => void;
 }
 
-export function NotebookView({ muted, onToggleMute }: NotebookViewProps) {
+export function NotebookView({
+  muted,
+  onToggleMute,
+  onPgnsChanged,
+}: NotebookViewProps) {
   const [session, setSession] = useState<NotebookSession>(() =>
     loadNotebookSession(),
   );
   const [importOpen, setImportOpen] = useState(false);
+  const [saveOpen, setSaveOpen] = useState(false);
+  const [savedEntries, setSavedEntries] = useState<SavedPgnEntry[]>([]);
+  const [loadingSaved, setLoadingSaved] = useState(true);
+  const [folderWritable, setFolderWritable] = useState(false);
+  const [activeFilename, setActiveFilename] = useState<string | null>(null);
+  const [activeTitle, setActiveTitle] = useState<string>('');
   const [confirmNewOpen, setConfirmNewOpen] = useState(false);
   const [confirmUndoOpen, setConfirmUndoOpen] = useState(false);
   const [copiedState, setCopiedState] = useState<'idle' | 'copied' | 'error'>(
@@ -97,6 +119,18 @@ export function NotebookView({ muted, onToggleMute }: NotebookViewProps) {
   useEffect(() => {
     saveNotebookSession(session);
   }, [session]);
+
+  const refreshSavedPgns = useCallback(async () => {
+    setLoadingSaved(true);
+    const result = await listSavedPgns();
+    setSavedEntries(result.entries);
+    setFolderWritable(result.folderWritable);
+    setLoadingSaved(false);
+  }, []);
+
+  useEffect(() => {
+    void refreshSavedPgns();
+  }, [refreshSavedPgns]);
 
   const currentNode = getCurrentNode(session);
   const lastMove = getLastMoveForNode(currentNode);
@@ -187,7 +221,7 @@ export function NotebookView({ muted, onToggleMute }: NotebookViewProps) {
 
   // Keyboard navigation when not typing inside an input/textarea or modal
   useEffect(() => {
-    if (importOpen) return;
+    if (importOpen || saveOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
       const tagName = target?.tagName?.toLowerCase();
@@ -217,7 +251,7 @@ export function NotebookView({ muted, onToggleMute }: NotebookViewProps) {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [importOpen, handleGoBack, handleGoForward, handleGoStart, handleGoEnd]);
+  }, [importOpen, saveOpen, handleGoBack, handleGoForward, handleGoStart, handleGoEnd]);
 
   const handleNoteChange = useCallback(
     (value: string) => {
@@ -329,6 +363,8 @@ export function NotebookView({ muted, onToggleMute }: NotebookViewProps) {
     setConfirmUndoOpen(false);
     clearNotebookSession();
     lastBranchChoiceRef.current = {};
+    setActiveFilename(null);
+    setActiveTitle('');
     setSession((prev) =>
       createEmptySession({
         orientation: prev.orientation,
@@ -337,6 +373,78 @@ export function NotebookView({ muted, onToggleMute }: NotebookViewProps) {
     );
     showTransientNotice('Started a fresh notebook session');
   }, [showTransientNotice]);
+
+  const handleSavedPgn = useCallback(
+    (entry: SavedPgnEntry, storage: 'folder' | 'browser') => {
+      setActiveFilename(entry.filename);
+      setActiveTitle(entry.title);
+      void refreshSavedPgns();
+      onPgnsChanged?.();
+      showTransientNotice(
+        storage === 'folder'
+          ? `Saved public/pgn/${entry.filename}`
+          : `Saved ${entry.filename} in browser storage`,
+      );
+    },
+    [refreshSavedPgns, onPgnsChanged, showTransientNotice],
+  );
+
+  const handleOpenSavedPgn = useCallback(
+    async (entry: SavedPgnEntry) => {
+      const result = await loadSavedPgnContent(entry);
+      if (!result.ok) {
+        showTransientNotice(result.error);
+        return;
+      }
+      const parsed = parsePgnToSession(result.pgn);
+      if (!parsed.ok) {
+        showTransientNotice(parsed.error);
+        return;
+      }
+      lastBranchChoiceRef.current = {};
+      setConfirmUndoOpen(false);
+      setConfirmNewOpen(false);
+      setActiveFilename(entry.filename);
+      setActiveTitle(entry.title || formatTitleFromFilename(entry.filename));
+      setSession((prev) => ({
+        ...parsed.session,
+        orientation: prev.orientation,
+        autoFocusNote: prev.autoFocusNote,
+      }));
+      showTransientNotice(`Opened ${entry.filename}`);
+    },
+    [showTransientNotice],
+  );
+
+  const handleDownloadSavedPgn = useCallback(
+    async (entry: SavedPgnEntry) => {
+      const result = await loadSavedPgnContent(entry);
+      if (!result.ok) {
+        showTransientNotice(result.error);
+        return;
+      }
+      triggerPgnDownload(entry.filename, result.pgn);
+      showTransientNotice(`Downloaded ${entry.filename}`);
+    },
+    [showTransientNotice],
+  );
+
+  const handleDeleteSavedPgn = useCallback(
+    async (entry: SavedPgnEntry) => {
+      const result = await deleteSavedPgn(entry);
+      if (!result.ok) {
+        showTransientNotice(result.error);
+        return;
+      }
+      if (activeFilename === entry.filename) {
+        setActiveFilename(null);
+      }
+      await refreshSavedPgns();
+      onPgnsChanged?.();
+      showTransientNotice(`Deleted ${entry.filename}`);
+    },
+    [activeFilename, refreshSavedPgns, onPgnsChanged, showTransientNotice],
+  );
 
   const handleCopyPgn = useCallback(async () => {
     if (!livePgn.trim()) return;
@@ -372,19 +480,10 @@ export function NotebookView({ muted, onToggleMute }: NotebookViewProps) {
 
   const handleDownloadPgn = useCallback(() => {
     if (!livePgn.trim()) return;
-    const blob = new Blob([`${livePgn}\n`], {
-      type: 'application/x-chess-pgn;charset=utf-8',
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'annotated-game.pgn';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-    showTransientNotice('Downloaded annotated-game.pgn');
-  }, [livePgn, showTransientNotice]);
+    const downloadName = activeFilename || 'annotated-game.pgn';
+    triggerPgnDownload(downloadName, livePgn);
+    showTransientNotice(`Downloaded ${downloadName}`);
+  }, [activeFilename, livePgn, showTransientNotice]);
 
   const undoStats = !isRoot
     ? countSubtree(session.nodes, currentNode.id)
@@ -623,9 +722,16 @@ export function NotebookView({ muted, onToggleMute }: NotebookViewProps) {
       >
         {/* Header Summary */}
         <div className="flex items-baseline justify-between gap-3 flex-wrap">
-          <h2 className="font-display ds-text-display text-neutral-900">
-            Study Notebook
-          </h2>
+          <div className="min-w-0">
+            <h2 className="font-display ds-text-display text-neutral-900">
+              Study Notebook
+            </h2>
+            {activeFilename && (
+              <p className="ds-text-meta font-mono-tabular text-neutral-500 mt-0.5 truncate">
+                {folderWritable ? `public/pgn/${activeFilename}` : activeFilename}
+              </p>
+            )}
+          </div>
           <div className="flex items-center gap-2 ds-text-meta text-neutral-500 font-mono-tabular">
             <span>
               {stats.moveCount} move{stats.moveCount === 1 ? '' : 's'}
@@ -706,7 +812,7 @@ export function NotebookView({ muted, onToggleMute }: NotebookViewProps) {
               Live PGN (with notes)
             </label>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
               <Button
                 variant="secondary"
                 size="sm"
@@ -718,7 +824,7 @@ export function NotebookView({ muted, onToggleMute }: NotebookViewProps) {
                 <span>Download</span>
               </Button>
               <Button
-                variant="primary"
+                variant="secondary"
                 size="sm"
                 onClick={handleCopyPgn}
                 disabled={!livePgn.trim()}
@@ -732,9 +838,19 @@ export function NotebookView({ muted, onToggleMute }: NotebookViewProps) {
                 ) : (
                   <>
                     <Copy className="w-4 h-4" aria-hidden="true" />
-                    <span>Copy PGN</span>
+                    <span>Copy</span>
                   </>
                 )}
+              </Button>
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={() => setSaveOpen(true)}
+                disabled={!livePgn.trim()}
+                aria-label="Save PGN to public/pgn folder"
+              >
+                <FolderPlus className="w-4 h-4" aria-hidden="true" />
+                <span>Save PGN</span>
               </Button>
             </div>
           </div>
@@ -756,12 +872,38 @@ export function NotebookView({ muted, onToggleMute }: NotebookViewProps) {
             </p>
           )}
         </section>
+        {/* Saved PGNs Browser (isolated public/pgn/ folder) */}
+        <SavedPgnPanel
+          entries={savedEntries}
+          loading={loadingSaved}
+          activeFilename={activeFilename}
+          folderWritable={folderWritable}
+          onOpen={(entry) => void handleOpenSavedPgn(entry)}
+          onDownload={(entry) => void handleDownloadSavedPgn(entry)}
+          onDelete={(entry) => void handleDeleteSavedPgn(entry)}
+        />
       </section>
 
       <NotebookImportModal
         open={importOpen}
         onClose={() => setImportOpen(false)}
         onImport={handleImportPgn}
+      />
+
+      <NotebookSaveModal
+        open={saveOpen}
+        pgn={livePgn}
+        moveCount={stats.moveCount}
+        noteCount={stats.noteCount}
+        defaultTitle={
+          activeTitle ||
+          (activeFilename ? formatTitleFromFilename(activeFilename) : '') ||
+          session.headers.Event ||
+          ''
+        }
+        folderWritable={folderWritable}
+        onClose={() => setSaveOpen(false)}
+        onSaved={handleSavedPgn}
       />
     </div>
   );

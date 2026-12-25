@@ -9,14 +9,13 @@ import {
 import { BoardToolbar } from './components/BoardToolbar.tsx';
 import { Button } from './components/Button.tsx';
 import { ChessBoard } from './components/ChessBoard.tsx';
+import { CoachChatPanel } from './components/CoachChatPanel.tsx';
 import { CompletionModal } from './components/CompletionModal.tsx';
 import { FormatSpecView } from './components/FormatSpecView.tsx';
 import { MoveHistory } from './components/MoveHistory.tsx';
 import { NotebookView } from './components/NotebookView.tsx';
-import { NotesPanel } from './components/NotesPanel.tsx';
 import { OpeningList } from './components/OpeningList.tsx';
 import { ParserLab } from './components/ParserLab.tsx';
-import { ProgressHeader } from './components/ProgressHeader.tsx';
 import { SidePeekHandle } from './components/SidePeekHandle.tsx';
 import { TurnBanner, type SessionMode } from './components/TurnBanner.tsx';
 import {
@@ -47,6 +46,7 @@ import {
   type VariationStats,
 } from './lib/mastery.ts';
 import type { ParsedVariation, PlayerColor } from './lib/parser.ts';
+import { loadPgnOpenings } from './lib/pgnToOpening.ts';
 import { playMoveSound } from './lib/sound.ts';
 import {
   loadTrainerProgress,
@@ -83,7 +83,8 @@ export default function App() {
   const [muted, setMuted] = useState(false);
   const [showLibrary, setShowLibrary] = useState(true);
   const [showMoves, setShowMoves] = useState(true);
-  const [showNotes, setShowNotes] = useState(true);
+  const [showCoach, setShowCoach] = useState(true);
+  const [devToolsOpen, setDevToolsOpen] = useState(false);
 
   const opponentTimerRef = useRef<number | null>(null);
   const loopTimerRef = useRef<number | null>(null);
@@ -133,16 +134,20 @@ export default function App() {
     [clearPendingTimers],
   );
 
-  // Hydrate library + restore localStorage progress on mount
+  // Hydrate library (Markdown openings + saved PGNs) + restore localStorage progress on mount
   useEffect(() => {
     let cancelled = false;
 
     async function hydrateLibrary() {
       setLoadingOpenings(true);
-      const result = await loadOpeningsFromManifest();
+      const [result, pgnEntries] = await Promise.all([
+        loadOpeningsFromManifest(),
+        loadPgnOpenings(),
+      ]);
       if (cancelled) return;
 
-      setOpenings(result.openings);
+      const combinedOpenings = [...result.openings, ...pgnEntries];
+      setOpenings(combinedOpenings);
       setLoadErrors(result.errors);
 
       const saved = loadTrainerProgress();
@@ -150,8 +155,8 @@ export default function App() {
       setVariationStats(saved.variationStats);
 
       const matchedEntry =
-        result.openings.find((o) => o.path === saved.lastOpening) ??
-        result.openings[0] ??
+        combinedOpenings.find((o) => o.path === saved.lastOpening) ??
+        combinedOpenings[0] ??
         null;
 
       if (matchedEntry) {
@@ -192,6 +197,14 @@ export default function App() {
       clearPendingTimers();
     };
   }, [clearPendingTimers]);
+
+  const refreshPgnLibrary = useCallback(async () => {
+    const pgnEntries = await loadPgnOpenings();
+    setOpenings((prev) => {
+      const mdOnly = prev.filter((item) => !item.path.startsWith('pgn/'));
+      return [...mdOnly, ...pgnEntries];
+    });
+  }, []);
 
   // Opponent auto-play after 600ms when status === OPPONENT_TURN
   useEffect(() => {
@@ -509,8 +522,8 @@ export default function App() {
     setShowMoves((prev) => !prev);
   }, []);
 
-  const handleToggleNotes = useCallback(() => {
-    setShowNotes((prev) => !prev);
+  const handleToggleCoach = useCallback(() => {
+    setShowCoach((prev) => !prev);
   }, []);
 
   const handleBackToLibrary = useCallback(() => {
@@ -548,18 +561,22 @@ export default function App() {
     !completionDismissed &&
     Boolean(drill.variation);
 
-  const boardGridClass = showLibrary
-    ? 'grid-cols-1 md:grid-cols-[276px_minmax(0,1fr)] xl:grid-cols-[296px_minmax(0,1fr)]'
-    : 'grid-cols-1';
+  const boardGridClass =
+    showLibrary && showCoach
+      ? 'grid-cols-1 lg:grid-cols-[264px_minmax(0,1fr)_328px] xl:grid-cols-[276px_minmax(0,1fr)_360px]'
+      : showLibrary
+        ? 'grid-cols-1 md:grid-cols-[264px_minmax(0,1fr)] xl:grid-cols-[276px_minmax(0,1fr)]'
+        : showCoach
+          ? 'grid-cols-1 lg:grid-cols-[minmax(0,1fr)_336px] xl:grid-cols-[minmax(0,1fr)_368px]'
+          : 'grid-cols-1';
 
-  const isFocusMode = !showLibrary;
-  const boardStageWidthClass = isFocusMode
-    ? showMoves
-      ? 'board-stage-focus'
-      : 'board-stage-focus-nomoves'
-    : showMoves
-      ? 'board-stage-with-library'
-      : 'board-stage-with-library-nomoves';
+  const isFocusMode = !showLibrary && !showCoach;
+  const boardStageWidthClass =
+    showLibrary && showCoach
+      ? 'board-stage-3col'
+      : showLibrary || showCoach
+        ? 'board-stage-2col'
+        : 'board-stage-focus';
 
   return (
     <div className="min-h-screen flex flex-col bg-neutral-50 text-neutral-900 overflow-x-hidden">
@@ -603,28 +620,6 @@ export default function App() {
             >
               Notebook
             </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('parser')}
-              className={`py-1 ds-text-body-bold border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-700 ${
-                activeTab === 'parser'
-                  ? 'border-primary-700 text-neutral-900'
-                  : 'border-transparent text-neutral-500 hover:text-neutral-900'
-              }`}
-            >
-              Parser Lab
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('spec')}
-              className={`py-1 ds-text-body-bold border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-700 ${
-                activeTab === 'spec'
-                  ? 'border-primary-700 text-neutral-900'
-                  : 'border-transparent text-neutral-500 hover:text-neutral-900'
-              }`}
-            >
-              Format Spec
-            </button>
           </nav>
 
           <div className="shrink-0">
@@ -642,7 +637,7 @@ export default function App() {
       </header>
 
       {/* Mobile View Switcher */}
-      <div className="md:hidden bg-white border-b border-neutral-200 px-4 py-2 flex items-center gap-4 overflow-x-auto">
+      <div className="md:hidden bg-white border-b border-neutral-200 px-4 py-2 flex items-center gap-5 overflow-x-auto">
         <button
           type="button"
           onClick={() => setActiveTab('board')}
@@ -664,28 +659,6 @@ export default function App() {
           }`}
         >
           Notebook
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab('parser')}
-          className={`py-1 ds-text-label border-b-2 transition-colors whitespace-nowrap shrink-0 ${
-            activeTab === 'parser'
-              ? 'border-primary-700 text-neutral-900'
-              : 'border-transparent text-neutral-500'
-          }`}
-        >
-          Parser Lab
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab('spec')}
-          className={`py-1 ds-text-label border-b-2 transition-colors whitespace-nowrap shrink-0 ${
-            activeTab === 'spec'
-              ? 'border-primary-700 text-neutral-900'
-              : 'border-transparent text-neutral-500'
-          }`}
-        >
-          Format Spec
         </button>
       </div>
 
@@ -748,35 +721,30 @@ export default function App() {
               </SidePeekHandle>
             )}
 
-            {/* Enlarged Board Stage with Progress at Top and Moves + Study Notes at Bottom */}
+            {/* Centered Streamlined Board Stage */}
             <section
               aria-label="Interactive Drill Chessboard"
               className={`min-w-0 order-1 ${
-                showLibrary ? 'md:order-2' : ''
+                showLibrary ? 'lg:order-2' : ''
               } flex flex-col items-center justify-start bg-white border border-neutral-200 rounded-[12px] shadow-sm ${
                 isFocusMode ? 'p-2.5 sm:p-3' : 'p-3 sm:p-4'
               }`}
             >
               <div className={`${boardStageWidthClass} flex flex-col gap-2`}>
-                {/* Compact Progress Strip at Top */}
-                {activeVariation && drill.status !== DRILL_STATES.IDLE && (
-                  <ProgressHeader
-                    drillIndex={drill.drillIndex}
-                    totalMoves={activeVariation.moves.length}
-                    correctMoves={drill.correctMoves}
-                    mistakes={drill.mistakes}
-                  />
-                )}
-
-                {/* Board Toolbar with Mode Toggle (Test default / Practice), Flip, Reset, Sound, and ... Menu (FEN) */}
+                {/* Combined Mode + Inline Progress + Board Utility Bar */}
                 <BoardToolbar
                   sessionMode={sessionMode}
                   muted={muted}
                   fen={drill.fen}
-                  canReset={canReset}
+                  drillIndex={drill.drillIndex}
+                  totalMoves={activeVariation?.moves.length ?? 0}
+                  correctMoves={drill.correctMoves}
+                  mistakes={drill.mistakes}
+                  showProgress={Boolean(
+                    activeVariation && drill.status !== DRILL_STATES.IDLE,
+                  )}
                   onChangeSessionMode={handleChangeSessionMode}
                   onFlipBoard={handleFlipBoard}
-                  onResetDrill={handleResetDrill}
                   onToggleMute={handleToggleMute}
                 />
 
@@ -829,7 +797,7 @@ export default function App() {
                       className="w-4 h-4 text-accent-500"
                       aria-hidden="true"
                     />
-                    Hint
+                    <span>Hint</span>
                   </Button>
 
                   <Button
@@ -840,7 +808,7 @@ export default function App() {
                     onClick={handleToggleAutoLoop}
                   >
                     <Repeat className="w-4 h-4" aria-hidden="true" />
-                    Auto-Loop
+                    <span>Auto-Loop</span>
                   </Button>
 
                   <Button
@@ -851,38 +819,149 @@ export default function App() {
                     onClick={handleTogglePracticeAll}
                   >
                     <Layers className="w-4 h-4" aria-hidden="true" />
-                    Practice All
+                    <span>Practice All</span>
                   </Button>
                 </div>
-
-                {/* Structured Study Notes at Bottom (Thin hover/click bar when hidden) */}
-                <NotesPanel
-                  opening={selectedOpening}
-                  selectedVariation={activeVariation}
-                  pinned={showNotes}
-                  onToggle={handleToggleNotes}
-                />
               </div>
             </section>
+
+            {/* Right-Hand Progressive Coach Chat Panel (Hideable + Right Peek Handle) */}
+            {showCoach ? (
+              <div className="min-w-0 order-3">
+                <CoachChatPanel
+                  opening={selectedOpening}
+                  selectedVariation={activeVariation}
+                  drillIndex={drill.drillIndex}
+                  isComplete={drill.status === DRILL_STATES.VARIATION_COMPLETE}
+                  sessionMode={sessionMode}
+                  wrongAttemptSeq={drill.wrongAttemptSeq}
+                  guidedMoveSan={guidedMove?.san ?? null}
+                  onHide={handleToggleCoach}
+                />
+              </div>
+            ) : (
+              <SidePeekHandle
+                side="right"
+                label="Coach Notes"
+                onOpen={handleToggleCoach}
+              >
+                <CoachChatPanel
+                  opening={selectedOpening}
+                  selectedVariation={activeVariation}
+                  drillIndex={drill.drillIndex}
+                  isComplete={drill.status === DRILL_STATES.VARIATION_COMPLETE}
+                  sessionMode={sessionMode}
+                  wrongAttemptSeq={drill.wrongAttemptSeq}
+                  guidedMoveSan={guidedMove?.san ?? null}
+                />
+              </SidePeekHandle>
+            )}
           </div>
         )}
 
         {activeTab === 'notebook' && (
-          <NotebookView muted={muted} onToggleMute={handleToggleMute} />
-        )}
-
-        {activeTab === 'parser' && (
-          <ParserLab
-            openings={openings.map((entry) => ({
-              path: entry.path,
-              title: entry.parsed.title || entry.path,
-              rawMarkdown: entry.rawMarkdown,
-            }))}
+          <NotebookView
+            muted={muted}
+            onToggleMute={handleToggleMute}
+            onPgnsChanged={() => void refreshPgnLibrary()}
           />
         )}
 
-        {activeTab === 'spec' && <FormatSpecView />}
+        {activeTab === 'parser' && (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="ds-text-meta text-neutral-500">
+                Developer Tool · Parser Lab
+              </span>
+              <button
+                type="button"
+                onClick={() => setActiveTab('board')}
+                className="ds-text-meta font-semibold text-primary-700 hover:text-primary-900 cursor-pointer focus-visible:outline-2 focus-visible:outline-primary-700 rounded"
+              >
+                Back to study
+              </button>
+            </div>
+            <ParserLab
+              openings={openings
+                .filter((entry) => !entry.path.startsWith('pgn/'))
+                .map((entry) => ({
+                  path: entry.path,
+                  title: entry.parsed.title || entry.path,
+                  rawMarkdown: entry.rawMarkdown,
+                }))}
+            />
+          </div>
+        )}
+
+        {activeTab === 'spec' && (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="ds-text-meta text-neutral-500">
+                Developer Tool · Format Spec
+              </span>
+              <button
+                type="button"
+                onClick={() => setActiveTab('board')}
+                className="ds-text-meta font-semibold text-primary-700 hover:text-primary-900 cursor-pointer focus-visible:outline-2 focus-visible:outline-primary-700 rounded"
+              >
+                Back to study
+              </button>
+            </div>
+            <FormatSpecView />
+          </div>
+        )}
       </main>
+
+      {/* Quiet Footer Keeping Developer Tools Out of Primary Navigation */}
+      <footer className="border-t border-neutral-200 bg-white/70">
+        <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 ds-text-meta text-neutral-500">
+          <span>
+            Saved PGNs live in{' '}
+            <span className="font-mono-tabular text-neutral-700">public/pgn/</span>{' '}
+            and appear in your Opening Library for repeat practice.
+          </span>
+
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => setDevToolsOpen((prev) => !prev)}
+              aria-expanded={devToolsOpen}
+              className="hover:text-neutral-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-primary-700 rounded"
+            >
+              Developer tools
+            </button>
+            {devToolsOpen && (
+              <>
+                <span aria-hidden="true" className="text-neutral-300">
+                  ·
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('parser')}
+                  className={`whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-primary-700 rounded ${
+                    activeTab === 'parser'
+                      ? 'font-semibold text-primary-700'
+                      : 'hover:text-neutral-900'
+                  }`}
+                >
+                  Parser Lab
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('spec')}
+                  className={`whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-primary-700 rounded ${
+                    activeTab === 'spec'
+                      ? 'font-semibold text-primary-700'
+                      : 'hover:text-neutral-900'
+                  }`}
+                >
+                  Format Spec
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      </footer>
 
       {/* Sprint 2.3 Line Completion Modal */}
       {drill.variation && (

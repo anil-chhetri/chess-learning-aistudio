@@ -1,0 +1,22 @@
+[Event "Italian Game - Main Ideas and Traps"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[ECO "C50"]
+[Opening "Italian Game"]
+
+1. e4 {White claims the centre.} e5 2. Nf3 {Attacks e5 and develops.} Nc6 {Defends e5.} 3. Bc4 {The Italian Game. The bishop targets f7, Black's weakest square.} Bc5 {Giuoco Piano. Black mirrors White and also targets f2.}
+(3... Nd4?! {Blackburne Shilling Gambit, a trap for White.} 4. Nxe5?? {Greedy and losing. White should play 4. Nxd4 exd4 5. O-O.} Qg5! {Attacks g2 and the knight on e5.} 5. Nxf7 Qxg2 6. Rf1 Qxe4+ 7. Be2 Nf3# {Checkmate.})
+(3... Nf6 {Two Knights Defense.} 4. Ng5 {White attacks f7 at once.} d5 {Black counterattacks in the centre.} 5. exd5 Nxd5?? {A blunder.}
+(5... Na5! {The correct defence. Black attacks Bc4 and avoids the Fried Liver.})
+6. Nxf7! {The Fried Liver Attack. White sacrifices the knight to drag out Black's king.} Kxf7 7. Qf3+ Ke6 {The king is stuck in the centre.} 8. Nc3 {White attacks the knight on d5 and brings more pieces into the attack.})
+4. c3 {Prepares d4 and gives the bishop a retreat on c2 if needed.}
+(4. b4!? {Evans Gambit. White sacrifices a pawn for tempo and a strong centre.} Bxb4 5. c3 Ba5 {The bishop is driven back.} 6. d4 {White builds the centre with tempo.} exd4 7. O-O {White is ready to attack, often with Ba3 to stop Black castling.})
+4... Nf6 5. d3 {The quiet main line. White keeps the centre flexible.}
+(5. d4 {The classical centre, leading to the Greco trap.} exd4 6. cxd4 Bb4+ 7. Nc3 {A gambit. Safer is 7. Bd2.}
+(7. Bd2 {The safer choice.})
+7... Nxe4 {Black grabs the pawn.} 8. O-O Nxc3 9. bxc3 Bxc3 {Black is greedy and takes more material.} 10. Qb3! {Attacks f7 and the bishop on c3 at the same time.} Bxa1?? {Taking the rook loses. Black should not be greedy.} 11. Bxf7+ Kf8 12. Bg5 {White has a crushing attack, threatening Ne5 and Qf7 mate.})
+5... a6 {Black prepares to retreat the bishop and stops Bb5 ideas.} 6. Bb3 {White retreats before Black can attack the bishop with Na5 or d5.} Ba7 {The bishop is tucked away safely on the a7-g1 diagonal.} 7. O-O d6 {Black supports e5 and keeps the centre solid.} 8. Re1 {Supports e4 and prepares a later d4 break.} O-O 9. a4 {Gains space and stops b5. White's plan is Nbd2-f1-g3, then d4 when ready. Black's plan is h6, Re8, and a later d5 break.} *

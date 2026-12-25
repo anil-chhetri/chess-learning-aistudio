@@ -34,6 +34,7 @@ export interface ParsedVariation {
   hasMovesBlock: boolean;
   valid: boolean;
   errors: string[];
+  moveComments?: Record<number, string>;
 }
 
 export interface ParsedOpening {
