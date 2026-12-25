@@ -1,7 +1,10 @@
 import type { LoadedOpeningEntry } from './loader.ts';
 import {
+  deriveMultiPgnTitle,
+  derivePgnGameMeta,
+  derivePgnGameSubheading,
   getFenTurnAndMove,
-  parsePgnToSession,
+  parsePgnGames,
   type MoveNode,
   type NotebookSession,
 } from './notebookTree.ts';
@@ -126,34 +129,111 @@ export function pgnToOpeningEntry(
   entry: SavedPgnEntry,
   rawPgn: string,
 ): LoadedOpeningEntry | null {
-  const parsedPgn = parsePgnToSession(rawPgn);
-  if (!parsedPgn.ok) return null;
+  const parsedMulti = parsePgnGames(rawPgn);
+  if (!parsedMulti.ok || parsedMulti.games.length === 0) return null;
 
-  const { session } = parsedPgn;
-  const title =
-    session.headers.Event?.trim() ||
-    session.headers.Opening?.trim() ||
-    entry.title ||
-    formatTitleFromFilename(entry.filename);
-  const eco = session.headers.ECO?.trim() || '';
+  const { games } = parsedMulti;
   const playerColor: PlayerColor = 'white';
 
-  const variations = extractVariationsFromPgnSession(session, playerColor, eco);
-  if (variations.length === 0) return null;
+  // Single-game PGN: preserve existing flat structure exactly
+  if (games.length === 1) {
+    const session = games[0];
+    const title =
+      session.headers.Event?.trim() ||
+      session.headers.Opening?.trim() ||
+      entry.title ||
+      formatTitleFromFilename(entry.filename);
+    const eco = session.headers.ECO?.trim() || '';
 
-  const rootComment = session.nodes[session.rootId]?.comment.trim() || '';
-  const tags = ['pgn'];
-  if (eco) tags.push(eco);
-  if (session.headers.Opening?.trim()) {
-    tags.push(session.headers.Opening.trim());
+    const variations = extractVariationsFromPgnSession(session, playerColor, eco);
+    if (variations.length === 0) return null;
+
+    const rootComment = session.nodes[session.rootId]?.comment.trim() || '';
+    const tags = ['pgn'];
+    if (eco) tags.push(eco);
+    if (session.headers.Opening?.trim()) {
+      tags.push(session.headers.Opening.trim());
+    }
+
+    const opening: ParsedOpening = {
+      formatVersion: 1,
+      title,
+      playerColor,
+      tags,
+      notes: rootComment,
+      variations,
+      errors: [],
+    };
+
+    return {
+      path: `pgn/${entry.filename}`,
+      rawMarkdown: rawPgn,
+      parsed: opening,
+    };
   }
+
+  // Multi-game PGN: derive a subheading from headers for every chapter/game
+  const allHeaders = games.map((g) => g.headers);
+  const filenameTitle = formatTitleFromFilename(entry.filename);
+  const trimmedEntryTitle = entry.title?.trim() || '';
+  const hasCustomEntryTitle =
+    trimmedEntryTitle.length > 0 &&
+    trimmedEntryTitle.toLowerCase() !== filenameTitle.toLowerCase();
+
+  const title = hasCustomEntryTitle
+    ? trimmedEntryTitle
+    : deriveMultiPgnTitle(allHeaders, trimmedEntryTitle || filenameTitle);
+
+  const variations: ParsedVariation[] = [];
+  const usedGlobalNames = new Set<string>();
+  const tagSet = new Set<string>(['pgn']);
+  const rootComments: string[] = [];
+
+  const makeUniqueGlobalName = (base: string): string => {
+    const clean = base.trim() || `Line ${variations.length + 1}`;
+    if (!usedGlobalNames.has(clean)) {
+      usedGlobalNames.add(clean);
+      return clean;
+    }
+    let idx = 2;
+    while (usedGlobalNames.has(`${clean} (${idx})`)) {
+      idx += 1;
+    }
+    const candidate = `${clean} (${idx})`;
+    usedGlobalNames.add(candidate);
+    return candidate;
+  };
+
+  games.forEach((session, idx) => {
+    const subheading = derivePgnGameSubheading(session.headers, idx, allHeaders);
+    const groupMeta = derivePgnGameMeta(session.headers);
+    const eco = session.headers.ECO?.trim() || '';
+
+    const rootComment = session.nodes[session.rootId]?.comment.trim() || '';
+    if (rootComment) {
+      rootComments.push(rootComment);
+    }
+
+    const chapterVars = extractVariationsFromPgnSession(session, playerColor, eco);
+    for (const v of chapterVars) {
+      variations.push({
+        ...v,
+        name: makeUniqueGlobalName(`${subheading} · ${v.name}`),
+        displayName: v.name,
+        group: subheading,
+        groupMeta: groupMeta || undefined,
+      });
+    }
+  });
+
+  if (variations.length === 0) return null;
 
   const opening: ParsedOpening = {
     formatVersion: 1,
     title,
     playerColor,
-    tags,
-    notes: rootComment,
+    tags: Array.from(tagSet),
+    notes: rootComments.join(' '),
     variations,
     errors: [],
   };

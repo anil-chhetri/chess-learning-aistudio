@@ -4,6 +4,7 @@ export interface SavedPgnEntry {
   updatedAt: string;
   moveCount: number;
   noteCount: number;
+  gameCount?: number;
   sizeBytes?: number;
   source: 'folder' | 'browser';
 }
@@ -14,6 +15,7 @@ export interface SavePgnParams {
   pgn: string;
   moveCount: number;
   noteCount: number;
+  gameCount?: number;
   overwrite: boolean;
 }
 
@@ -88,6 +90,7 @@ export async function listSavedPgns(): Promise<{
       updatedAt: rec.updatedAt,
       moveCount: rec.moveCount,
       noteCount: rec.noteCount,
+      gameCount: rec.gameCount,
       sizeBytes: rec.sizeBytes,
       source: 'browser',
     });
@@ -199,6 +202,7 @@ export async function savePgnFile(params: SavePgnParams): Promise<SavePgnResult>
         pgn: params.pgn,
         moveCount: params.moveCount,
         noteCount: params.noteCount,
+        gameCount: params.gameCount,
         overwrite: params.overwrite,
       }),
     });
@@ -258,6 +262,7 @@ export async function savePgnFile(params: SavePgnParams): Promise<SavePgnResult>
     updatedAt: new Date().toISOString(),
     moveCount: params.moveCount,
     noteCount: params.noteCount,
+    gameCount: params.gameCount,
     sizeBytes: new Blob([params.pgn]).size,
     source: 'browser',
   };
@@ -278,6 +283,7 @@ export async function savePgnFile(params: SavePgnParams): Promise<SavePgnResult>
       updatedAt: nextEntry.updatedAt,
       moveCount: nextEntry.moveCount,
       noteCount: nextEntry.noteCount,
+      gameCount: nextEntry.gameCount,
       sizeBytes: nextEntry.sizeBytes,
       source: 'browser',
     },

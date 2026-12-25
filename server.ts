@@ -9,6 +9,7 @@ interface PgnCatalogEntry {
   updatedAt: string;
   moveCount: number;
   noteCount: number;
+  gameCount?: number;
   sizeBytes: number;
 }
 
@@ -18,7 +19,7 @@ interface PgnCatalogFile {
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
-const MAX_PGN_BYTES = 256 * 1024;
+const MAX_PGN_BYTES = 2 * 1024 * 1024;
 const VALID_FILENAME_RE = /^[a-zA-Z0-9][a-zA-Z0-9-_]{0,79}\.pgn$/;
 
 const WORKSPACE_ROOT = process.cwd();
@@ -102,6 +103,9 @@ function readCatalogFile(): Map<string, PgnCatalogEntry> {
               typeof item.noteCount === 'number' && Number.isFinite(item.noteCount)
                 ? Math.max(0, Math.round(item.noteCount))
                 : 0,
+            ...(typeof item.gameCount === 'number' && Number.isFinite(item.gameCount)
+              ? { gameCount: Math.max(1, Math.round(item.gameCount)) }
+              : {}),
             sizeBytes:
               typeof item.sizeBytes === 'number' && Number.isFinite(item.sizeBytes)
                 ? Math.max(0, Math.round(item.sizeBytes))
@@ -116,7 +120,78 @@ function readCatalogFile(): Map<string, PgnCatalogEntry> {
   return map;
 }
 
-function estimatePgnStats(pgn: string): { moveCount: number; noteCount: number } {
+const PGN_HEADER_LINE_RE =
+  /^\[[A-Za-z0-9_]+\s+"(?:\\.|[^"\\])*"\](?:\s*\[[A-Za-z0-9_]+\s+"(?:\\.|[^"\\])*"\])*$/;
+
+function countPgnGames(pgn: string): number {
+  const lines = pgn.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split('\n');
+  let games = 0;
+  let hasContent = false;
+  let inBrace = false;
+  let parenDepth = 0;
+  let seenHeader = false;
+  let seenEvent = false;
+  let seenMovetext = false;
+  let seenBlankAfterHeader = false;
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!inBrace && parenDepth === 0 && PGN_HEADER_LINE_RE.test(trimmed)) {
+      const startsWithEvent = /^\[Event\s+"/i.test(trimmed);
+      if (
+        hasContent &&
+        (seenMovetext || (seenHeader && startsWithEvent && (seenEvent || seenBlankAfterHeader)))
+      ) {
+        games += 1;
+        seenHeader = false;
+        seenEvent = false;
+        seenMovetext = false;
+        seenBlankAfterHeader = false;
+      }
+      hasContent = true;
+      seenHeader = true;
+      seenBlankAfterHeader = false;
+      if (/\[Event\s+"/i.test(trimmed)) seenEvent = true;
+      continue;
+    }
+    if (!trimmed) {
+      if (seenHeader && !seenMovetext) seenBlankAfterHeader = true;
+      continue;
+    }
+    hasContent = true;
+    for (let i = 0; i < line.length; i += 1) {
+      const ch = line[i];
+      if (inBrace) {
+        if (ch === '}') inBrace = false;
+        continue;
+      }
+      if (ch === ';') break;
+      if (ch === '{') {
+        inBrace = true;
+        if (seenHeader) seenMovetext = true;
+        continue;
+      }
+      if (ch === '(') {
+        parenDepth += 1;
+        seenMovetext = true;
+        continue;
+      }
+      if (ch === ')') {
+        parenDepth = Math.max(0, parenDepth - 1);
+        seenMovetext = true;
+        continue;
+      }
+      if (!/\s/.test(ch)) seenMovetext = true;
+    }
+  }
+  return hasContent ? games + 1 : 0;
+}
+
+function estimatePgnStats(pgn: string): {
+  moveCount: number;
+  noteCount: number;
+  gameCount: number;
+} {
   const comments = pgn.match(/\{[^}]*\}/g) ?? [];
   const withoutHeaders = pgn
     .split(/\r?\n/)
@@ -136,6 +211,7 @@ function estimatePgnStats(pgn: string): { moveCount: number; noteCount: number }
   return {
     moveCount: tokens.length,
     noteCount: comments.filter((c) => c.slice(1, -1).trim().length > 0).length,
+    gameCount: countPgnGames(pgn),
   };
 }
 
@@ -161,7 +237,7 @@ function syncCatalogWithDisk(): PgnCatalogEntry[] {
     if (!safePath) continue;
     const stat = fs.statSync(safePath);
     const meta = existing.get(filename);
-    if (meta && meta.sizeBytes === stat.size) {
+    if (meta && meta.sizeBytes === stat.size && typeof meta.gameCount === 'number') {
       synced.push(meta);
     } else {
       const content = fs.readFileSync(safePath, 'utf8');
@@ -170,8 +246,9 @@ function syncCatalogWithDisk(): PgnCatalogEntry[] {
         filename,
         title: meta?.title || titleFromFilename(filename),
         updatedAt: stat.mtime.toISOString(),
-        moveCount: meta?.moveCount || est.moveCount,
-        noteCount: meta?.noteCount || est.noteCount,
+        moveCount: meta && meta.sizeBytes === stat.size ? meta.moveCount || est.moveCount : est.moveCount,
+        noteCount: meta && meta.sizeBytes === stat.size ? meta.noteCount || est.noteCount : est.noteCount,
+        gameCount: est.gameCount,
         sizeBytes: stat.size,
       });
     }
@@ -185,7 +262,7 @@ function syncCatalogWithDisk(): PgnCatalogEntry[] {
 async function startServer(): Promise<void> {
   ensurePgnDir();
   const app = express();
-  app.use(express.json({ limit: '512kb' }));
+  app.use(express.json({ limit: '2mb' }));
 
   // List all saved PGNs inside public/pgn (strictly isolated from public/lines)
   app.get('/api/pgn-files', (_req, res) => {
@@ -246,7 +323,7 @@ async function startServer(): Promise<void> {
     const serialized = `${rawPgn}\n`;
     const byteLength = Buffer.byteLength(serialized, 'utf8');
     if (byteLength > MAX_PGN_BYTES) {
-      res.status(413).json({ error: 'PGN file exceeds the 256 KB limit.' });
+      res.status(413).json({ error: 'PGN file exceeds the 2 MB limit.' });
       return;
     }
 
@@ -282,6 +359,11 @@ async function startServer(): Promise<void> {
         ? Math.max(0, Math.round(body.noteCount))
         : est.noteCount;
 
+    const gameCount =
+      typeof body.gameCount === 'number' && Number.isFinite(body.gameCount)
+        ? Math.max(1, Math.round(body.gameCount))
+        : est.gameCount;
+
     try {
       ensurePgnDir();
       const tmpPath = path.resolve(
@@ -297,6 +379,7 @@ async function startServer(): Promise<void> {
         updatedAt: new Date().toISOString(),
         moveCount,
         noteCount,
+        gameCount,
         sizeBytes: byteLength,
       };
 

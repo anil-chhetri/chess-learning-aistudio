@@ -40,6 +40,10 @@ export type PgnParseResult =
   | { ok: true; session: NotebookSession }
   | { ok: false; error: string };
 
+export type PgnMultiParseResult =
+  | { ok: true; games: NotebookSession[] }
+  | { ok: false; error: string };
+
 const TERMINAL_RESULTS = new Set(['1-0', '0-1', '1/2-1/2', '*']);
 const SEVEN_TAG_ORDER = [
   'Event',
@@ -566,6 +570,270 @@ export function serializeSessionToPgn(session: NotebookSession): string {
   return `${headerLines.join('\n')}\n\n${movetext}`;
 }
 
+export function serializeSessionsToPgn(sessions: NotebookSession[]): string {
+  return sessions
+    .map((s) => serializeSessionToPgn(s).trim())
+    .filter((chunk) => chunk.length > 0)
+    .join('\n\n');
+}
+
+const PLACEHOLDER_HEADER_RE = /^(?:\?+|\.{2,}|----+|\?{4}\.\?{2}\.\?{2})$/;
+const PGN_HEADER_LINE_RE =
+  /^\[[A-Za-z0-9_]+\s+"(?:\\.|[^"\\])*"\](?:\s*\[[A-Za-z0-9_]+\s+"(?:\\.|[^"\\])*"\])*$/;
+
+function cleanHeaderValue(raw?: string): string {
+  const trimmed = (raw ?? '').trim();
+  if (!trimmed || PLACEHOLDER_HEADER_RE.test(trimmed)) return '';
+  return trimmed;
+}
+
+function getHeaderBase(raw: string): string {
+  const cleaned = cleanHeaderValue(raw);
+  if (!cleaned) return '';
+  // Split at common PGN hierarchy delimiters like ", ", ": ", " - ", " — "
+  const base = cleaned
+    .split(/\s*(?:,|—|–|:|\s-\s)\s*/)[0]
+    ?.replace(/\s+(?:chapter|part|lesson|game|round)\s+\d+$/i, '')
+    .trim();
+  return base || cleaned;
+}
+
+/**
+ * Derives a clear human-readable subheading for a game inside a multi-PGN file
+ * using its PGN headers, automatically disambiguating shared Event headers.
+ */
+export function derivePgnGameSubheading(
+  headers: Record<string, string>,
+  index: number,
+  allHeaders: Array<Record<string, string>> = [headers],
+): string {
+  const event = cleanHeaderValue(headers.Event);
+  const opening = cleanHeaderValue(headers.Opening);
+  const variation = cleanHeaderValue(headers.Variation);
+  const white = cleanHeaderValue(headers.White);
+  const black = cleanHeaderValue(headers.Black);
+  const round = cleanHeaderValue(headers.Round);
+
+  const eventCount = event
+    ? allHeaders.filter((h) => cleanHeaderValue(h.Event) === event).length
+    : 0;
+  const openingCount = opening
+    ? allHeaders.filter((h) => cleanHeaderValue(h.Opening) === opening).length
+    : 0;
+
+  const appendVariationIfNew = (base: string): string => {
+    if (!variation) return base;
+    if (base.toLowerCase().includes(variation.toLowerCase())) return base;
+    return `${base} — ${variation}`;
+  };
+
+  if (event && eventCount <= 1) {
+    return appendVariationIfNew(event);
+  }
+
+  if (opening && openingCount <= 1) {
+    return appendVariationIfNew(opening);
+  }
+
+  if (variation) {
+    const varCount = allHeaders.filter(
+      (h) => cleanHeaderValue(h.Variation) === variation,
+    ).length;
+    if (varCount <= 1) {
+      return opening ? `${opening} — ${variation}` : event ? `${event} — ${variation}` : variation;
+    }
+  }
+
+  if (white && black) {
+    const matchup = `${white} vs ${black}`;
+    const matchupCount = allHeaders.filter((h) => {
+      const w = cleanHeaderValue(h.White);
+      const b = cleanHeaderValue(h.Black);
+      return w && b && `${w} vs ${b}` === matchup;
+    }).length;
+    if (matchupCount <= 1) {
+      return opening ? `${opening} — ${matchup}` : matchup;
+    }
+  }
+
+  if (round) {
+    const roundLabel = /^round\b/i.test(round) ? round : `Round ${round}`;
+    const base = event || opening;
+    const roundCount = allHeaders.filter((h) => cleanHeaderValue(h.Round) === round).length;
+    if (roundCount <= 1) {
+      return base ? `${base} — ${roundLabel}` : roundLabel;
+    }
+  }
+
+  const fallbackBase = event || opening || variation;
+  if (fallbackBase) {
+    return allHeaders.length > 1 ? `${fallbackBase} (Game ${index + 1})` : fallbackBase;
+  }
+  return `Game ${index + 1}`;
+}
+
+/**
+ * Derives a compact group metadata label from a game's PGN headers (e.g. "C50 · Round 1").
+ */
+export function derivePgnGameMeta(headers: Record<string, string>): string {
+  const parts: string[] = [];
+  const eco = cleanHeaderValue(headers.ECO);
+  if (eco) parts.push(eco);
+  const opening = cleanHeaderValue(headers.Opening);
+  const event = cleanHeaderValue(headers.Event);
+  if (opening && event) {
+    const eventLower = event.toLowerCase();
+    const openingParts = opening
+      .split(',')
+      .map((p) => p.trim())
+      .filter(Boolean);
+    const allCovered = openingParts.every((p) =>
+      eventLower.includes(p.toLowerCase()),
+    );
+    if (!allCovered) {
+      parts.push(opening);
+    }
+  }
+  return parts.join(' · ');
+}
+
+/**
+ * Derives a shared opening title for a multi-PGN file from common headers.
+ */
+export function deriveMultiPgnTitle(
+  allHeaders: Array<Record<string, string>>,
+  fallback = '',
+): string {
+  if (allHeaders.length === 0) return fallback;
+
+  const openingBases = allHeaders
+    .map((h) => getHeaderBase(h.Opening ?? ''))
+    .filter(Boolean);
+  if (openingBases.length === allHeaders.length) {
+    const first = openingBases[0];
+    if (openingBases.every((b) => b.toLowerCase() === first.toLowerCase())) {
+      return first;
+    }
+  }
+
+  const eventBases = allHeaders
+    .map((h) => getHeaderBase(h.Event ?? ''))
+    .filter(Boolean);
+  if (eventBases.length === allHeaders.length) {
+    const first = eventBases[0];
+    if (eventBases.every((b) => b.toLowerCase() === first.toLowerCase())) {
+      return first;
+    }
+  }
+
+  return fallback || cleanHeaderValue(allHeaders[0]?.Event) || cleanHeaderValue(allHeaders[0]?.Opening) || 'PGN Study';
+}
+
+/**
+ * Splits a PGN file containing one or more games into individual PGN game strings.
+ * Safely ignores header-like brackets inside {brace} or ;line comments.
+ */
+export function splitPgnGames(rawPgn: string): string[] {
+  if (typeof rawPgn !== 'string') return [];
+  const normalized = rawPgn.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+  if (!normalized.trim()) return [];
+
+  const lines = normalized.split('\n');
+  const games: string[] = [];
+  let currentLines: string[] = [];
+
+  let inBraceComment = false;
+  let parenDepth = 0;
+  let seenHeader = false;
+  let seenEventHeader = false;
+  let seenMovetext = false;
+  let seenBlankAfterHeader = false;
+
+  const flushCurrent = () => {
+    const chunk = currentLines.join('\n').trim();
+    if (chunk.length > 0) {
+      games.push(chunk);
+    }
+    currentLines = [];
+    inBraceComment = false;
+    parenDepth = 0;
+    seenHeader = false;
+    seenEventHeader = false;
+    seenMovetext = false;
+    seenBlankAfterHeader = false;
+  };
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+
+    if (!inBraceComment && parenDepth === 0 && trimmed.length > 0) {
+      const isHeaderLine = PGN_HEADER_LINE_RE.test(trimmed);
+      if (isHeaderLine) {
+        const startsWithEvent = /^\[Event\s+"/i.test(trimmed);
+        const startsNewGame =
+          seenMovetext ||
+          (seenHeader && startsWithEvent && (seenEventHeader || seenBlankAfterHeader));
+        if (startsNewGame) {
+          flushCurrent();
+        }
+        currentLines.push(line);
+        seenHeader = true;
+        seenBlankAfterHeader = false;
+        if (/\[Event\s+"/i.test(trimmed)) {
+          seenEventHeader = true;
+        }
+        continue;
+      }
+    }
+
+    if (trimmed === '') {
+      if (currentLines.length > 0) {
+        currentLines.push(line);
+      }
+      if (seenHeader && !seenMovetext) {
+        seenBlankAfterHeader = true;
+      }
+      continue;
+    }
+
+    currentLines.push(line);
+
+    // Scan line for comments, paren depth, and non-comment movetext
+    for (let i = 0; i < line.length; i += 1) {
+      const ch = line[i];
+      if (inBraceComment) {
+        if (ch === '}') inBraceComment = false;
+        continue;
+      }
+      if (ch === ';') {
+        // Rest of line is a semicolon comment
+        break;
+      }
+      if (ch === '{') {
+        inBraceComment = true;
+        if (seenHeader) seenMovetext = true;
+        continue;
+      }
+      if (ch === '(') {
+        parenDepth += 1;
+        seenMovetext = true;
+        continue;
+      }
+      if (ch === ')') {
+        parenDepth = Math.max(0, parenDepth - 1);
+        seenMovetext = true;
+        continue;
+      }
+      if (!/\s/.test(ch)) {
+        seenMovetext = true;
+      }
+    }
+  }
+
+  flushCurrent();
+  return games;
+}
+
 type PgnToken =
   | { kind: 'openParen' }
   | { kind: 'closeParen' }
@@ -859,4 +1127,34 @@ export function parsePgnToSession(rawPgn: string): PgnParseResult {
   // Keep user at the root if they imported a game with a starting note, else start at root ready to step through
   session.currentNodeId = session.rootId;
   return { ok: true, session };
+}
+
+/**
+ * Parses a PGN string that may contain one or many games into NotebookSession objects.
+ */
+export function parsePgnGames(rawPgn: string): PgnMultiParseResult {
+  if (typeof rawPgn !== 'string' || rawPgn.trim().length === 0) {
+    return { ok: false, error: 'Please paste a PGN to import.' };
+  }
+
+  const chunks = splitPgnGames(rawPgn);
+  if (chunks.length === 0) {
+    return { ok: false, error: 'Please paste a PGN to import.' };
+  }
+
+  const games: NotebookSession[] = [];
+  for (let i = 0; i < chunks.length; i += 1) {
+    const parsed = parsePgnToSession(chunks[i]);
+    if (!parsed.ok) {
+      if (chunks.length === 1) return parsed;
+      const eventMatch = chunks[i].match(/^\[Event\s+"((?:\\.|[^"\\])*)"\]/m);
+      const label = eventMatch?.[1]?.trim()
+        ? `Game ${i + 1} ("${eventMatch[1].trim()}")`
+        : `Game ${i + 1}`;
+      return { ok: false, error: `${label}: ${parsed.error}` };
+    }
+    games.push(parsed.session);
+  }
+
+  return { ok: true, games };
 }

@@ -12,6 +12,7 @@ interface NotebookSaveModalProps {
   pgn: string;
   moveCount: number;
   noteCount: number;
+  gameCount?: number;
   defaultTitle: string;
   folderWritable: boolean;
   onClose: () => void;
@@ -23,6 +24,7 @@ export function NotebookSaveModal({
   pgn,
   moveCount,
   noteCount,
+  gameCount = 1,
   defaultTitle,
   folderWritable,
   onClose,
@@ -83,6 +85,7 @@ export function NotebookSaveModal({
       pgn,
       moveCount,
       noteCount,
+      gameCount,
       overwrite,
     });
 
@@ -171,6 +174,14 @@ export function NotebookSaveModal({
               <span className="font-mono-tabular text-neutral-700">
                 {previewFilename}
               </span>{' '}
+              {gameCount > 1 && (
+                <>
+                  <span aria-hidden="true">·</span>{' '}
+                  <span className="font-mono-tabular">
+                    {gameCount} games
+                  </span>{' '}
+                </>
+              )}
               <span aria-hidden="true">·</span>{' '}
               <span className="font-mono-tabular">
                 {moveCount} {moveCount === 1 ? 'move' : 'moves'}

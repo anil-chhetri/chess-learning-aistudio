@@ -18,8 +18,8 @@ import {
 } from 'lucide-react';
 import {
   clearNotebookSession,
-  loadNotebookSession,
-  saveNotebookSession,
+  loadNotebookGames,
+  saveNotebookGames,
 } from '../lib/notebookStorage.ts';
 import {
   applyNotebookMove,
@@ -27,6 +27,8 @@ import {
   countSubtree,
   createEmptySession,
   deleteBranch,
+  deriveMultiPgnTitle,
+  derivePgnGameSubheading,
   getCurrentNode,
   getFenTurnAndMove,
   getLastMoveForNode,
@@ -36,9 +38,10 @@ import {
   navigateEnd,
   navigateForward,
   navigateStart,
-  parsePgnToSession,
+  parsePgnGames,
   promoteVariation,
   serializeSessionToPgn,
+  serializeSessionsToPgn,
   setCurrentNode,
   updateNodeComment,
   type NotebookSession,
@@ -70,8 +73,28 @@ export function NotebookView({
   onToggleMute,
   onPgnsChanged,
 }: NotebookViewProps) {
-  const [session, setSession] = useState<NotebookSession>(() =>
-    loadNotebookSession(),
+  const [initialNotebook] = useState(() => loadNotebookGames());
+  const [games, setGames] = useState<NotebookSession[]>(initialNotebook.games);
+  const [activeGameIndex, setActiveGameIndex] = useState<number>(
+    initialNotebook.activeIndex,
+  );
+  const safeGameIndex = Math.max(0, Math.min(games.length - 1, activeGameIndex));
+  const session = games[safeGameIndex] ?? games[0];
+
+  const setSession = useCallback(
+    (updater: NotebookSession | ((prev: NotebookSession) => NotebookSession)) => {
+      setGames((prevGames) => {
+        const idx = Math.max(0, Math.min(prevGames.length - 1, activeGameIndex));
+        const current = prevGames[idx];
+        if (!current) return prevGames;
+        const next = typeof updater === 'function' ? updater(current) : updater;
+        if (next === current) return prevGames;
+        const copy = [...prevGames];
+        copy[idx] = next;
+        return copy;
+      });
+    },
+    [activeGameIndex],
   );
   const [importOpen, setImportOpen] = useState(false);
   const [saveOpen, setSaveOpen] = useState(false);
@@ -115,10 +138,10 @@ export function NotebookView({
     };
   }, []);
 
-  // Auto-save current session in browser storage on every change
+  // Auto-save current session(s) in browser storage on every change
   useEffect(() => {
-    saveNotebookSession(session);
-  }, [session]);
+    saveNotebookGames(games, safeGameIndex);
+  }, [games, safeGameIndex]);
 
   const refreshSavedPgns = useCallback(async () => {
     setLoadingSaved(true);
@@ -135,7 +158,28 @@ export function NotebookView({
   const currentNode = getCurrentNode(session);
   const lastMove = getLastMoveForNode(currentNode);
   const stats = useMemo(() => countSessionStats(session), [session]);
-  const livePgn = useMemo(() => serializeSessionToPgn(session), [session]);
+  const totalStats = useMemo(() => {
+    if (games.length <= 1) return stats;
+    return games.reduce(
+      (acc, g) => {
+        const s = countSessionStats(g);
+        return {
+          moveCount: acc.moveCount + s.moveCount,
+          noteCount: acc.noteCount + s.noteCount,
+          variationCount: acc.variationCount + s.variationCount,
+        };
+      },
+      { moveCount: 0, noteCount: 0, variationCount: 0 },
+    );
+  }, [games, stats]);
+  const allGameHeaders = useMemo(() => games.map((g) => g.headers), [games]);
+  const livePgn = useMemo(
+    () =>
+      games.length > 1
+        ? serializeSessionsToPgn(games)
+        : serializeSessionToPgn(session),
+    [games, session],
+  );
   const onMainLine = useMemo(
     () => isOnMainLine(session.nodes, session.rootId, currentNode.id),
     [session.nodes, session.rootId, currentNode.id],
@@ -321,42 +365,75 @@ export function NotebookView({
     [showTransientNotice],
   );
 
+  const handleSelectGame = useCallback(
+    (nextIndex: number) => {
+      if (nextIndex < 0 || nextIndex >= games.length || nextIndex === safeGameIndex) {
+        return;
+      }
+      lastBranchChoiceRef.current = {};
+      setConfirmUndoOpen(false);
+      setActiveGameIndex(nextIndex);
+    },
+    [games.length, safeGameIndex],
+  );
+
   const handleImportPgn = useCallback(
     (rawPgn: string): { ok: true } | { ok: false; error: string } => {
-      const parsed = parsePgnToSession(rawPgn);
+      const parsed = parsePgnGames(rawPgn);
       if (!parsed.ok) return parsed;
       lastBranchChoiceRef.current = {};
       setConfirmUndoOpen(false);
       setConfirmNewOpen(false);
-      setSession((prev) => ({
-        ...parsed.session,
-        orientation: prev.orientation,
-        autoFocusNote: prev.autoFocusNote,
+      setActiveFilename(null);
+      setActiveTitle('');
+      const orientation = session.orientation;
+      const autoFocusNote = session.autoFocusNote;
+      const nextGames = parsed.games.map((g) => ({
+        ...g,
+        orientation,
+        autoFocusNote,
       }));
-      const importedStats = countSessionStats(parsed.session);
-      showTransientNotice(
-        `Imported ${importedStats.moveCount} move${importedStats.moveCount === 1 ? '' : 's'} and ${importedStats.noteCount} note${importedStats.noteCount === 1 ? '' : 's'}`,
+      setGames(nextGames);
+      setActiveGameIndex(0);
+      const totals = nextGames.reduce(
+        (acc, g) => {
+          const s = countSessionStats(g);
+          return { moves: acc.moves + s.moveCount, notes: acc.notes + s.noteCount };
+        },
+        { moves: 0, notes: 0 },
       );
+      if (nextGames.length > 1) {
+        showTransientNotice(
+          `Imported ${nextGames.length} games (${totals.moves} moves, ${totals.notes} notes)`,
+        );
+      } else {
+        showTransientNotice(
+          `Imported ${totals.moves} move${totals.moves === 1 ? '' : 's'} and ${totals.notes} note${totals.notes === 1 ? '' : 's'}`,
+        );
+      }
       return { ok: true };
     },
-    [showTransientNotice],
+    [session.orientation, session.autoFocusNote, showTransientNotice],
   );
 
   const handleNewSessionClick = useCallback(() => {
-    if (stats.moveCount === 0 && stats.noteCount === 0) {
+    if (totalStats.moveCount === 0 && totalStats.noteCount === 0) {
       clearNotebookSession();
       lastBranchChoiceRef.current = {};
-      setSession((prev) =>
+      setActiveFilename(null);
+      setActiveTitle('');
+      setGames([
         createEmptySession({
-          orientation: prev.orientation,
-          autoFocusNote: prev.autoFocusNote,
+          orientation: session.orientation,
+          autoFocusNote: session.autoFocusNote,
         }),
-      );
+      ]);
+      setActiveGameIndex(0);
       showTransientNotice('Ready for a new game');
       return;
     }
     setConfirmNewOpen(true);
-  }, [stats.moveCount, stats.noteCount, showTransientNotice]);
+  }, [totalStats.moveCount, totalStats.noteCount, session.orientation, session.autoFocusNote, showTransientNotice]);
 
   const handleConfirmNewSession = useCallback(() => {
     setConfirmNewOpen(false);
@@ -365,14 +442,15 @@ export function NotebookView({
     lastBranchChoiceRef.current = {};
     setActiveFilename(null);
     setActiveTitle('');
-    setSession((prev) =>
+    setGames([
       createEmptySession({
-        orientation: prev.orientation,
-        autoFocusNote: prev.autoFocusNote,
+        orientation: session.orientation,
+        autoFocusNote: session.autoFocusNote,
       }),
-    );
+    ]);
+    setActiveGameIndex(0);
     showTransientNotice('Started a fresh notebook session');
-  }, [showTransientNotice]);
+  }, [session.orientation, session.autoFocusNote, showTransientNotice]);
 
   const handleSavedPgn = useCallback(
     (entry: SavedPgnEntry, storage: 'folder' | 'browser') => {
@@ -396,7 +474,7 @@ export function NotebookView({
         showTransientNotice(result.error);
         return;
       }
-      const parsed = parsePgnToSession(result.pgn);
+      const parsed = parsePgnGames(result.pgn);
       if (!parsed.ok) {
         showTransientNotice(parsed.error);
         return;
@@ -406,14 +484,23 @@ export function NotebookView({
       setConfirmNewOpen(false);
       setActiveFilename(entry.filename);
       setActiveTitle(entry.title || formatTitleFromFilename(entry.filename));
-      setSession((prev) => ({
-        ...parsed.session,
-        orientation: prev.orientation,
-        autoFocusNote: prev.autoFocusNote,
-      }));
-      showTransientNotice(`Opened ${entry.filename}`);
+      const orientation = session.orientation;
+      const autoFocusNote = session.autoFocusNote;
+      setGames(
+        parsed.games.map((g) => ({
+          ...g,
+          orientation,
+          autoFocusNote,
+        })),
+      );
+      setActiveGameIndex(0);
+      showTransientNotice(
+        parsed.games.length > 1
+          ? `Opened ${entry.filename} (${parsed.games.length} games)`
+          : `Opened ${entry.filename}`,
+      );
     },
-    [showTransientNotice],
+    [session.orientation, session.autoFocusNote, showTransientNotice],
   );
 
   const handleDownloadSavedPgn = useCallback(
@@ -691,8 +778,11 @@ export function NotebookView({
               className="px-3 py-2 rounded-[10px] bg-accent-100/70 border border-amber-300 flex flex-wrap items-center justify-between gap-2 ds-text-meta text-neutral-900"
             >
               <span>
-                Clear all {stats.moveCount} move{stats.moveCount === 1 ? '' : 's'}{' '}
-                and {stats.noteCount} note{stats.noteCount === 1 ? '' : 's'} to start fresh?
+                Clear all{' '}
+                {games.length > 1 ? `${games.length} games (` : ''}
+                {totalStats.moveCount} move{totalStats.moveCount === 1 ? '' : 's'}{' '}
+                and {totalStats.noteCount} note{totalStats.noteCount === 1 ? '' : 's'}
+                {games.length > 1 ? ')' : ''} to start fresh?
               </span>
               <div className="flex items-center gap-2 shrink-0">
                 <button
@@ -733,6 +823,14 @@ export function NotebookView({
             )}
           </div>
           <div className="flex items-center gap-2 ds-text-meta text-neutral-500 font-mono-tabular">
+            {games.length > 1 && (
+              <>
+                <span className="font-semibold text-primary-700">
+                  {games.length} games
+                </span>
+                <span aria-hidden="true">·</span>
+              </>
+            )}
             <span>
               {stats.moveCount} move{stats.moveCount === 1 ? '' : 's'}
             </span>
@@ -751,6 +849,61 @@ export function NotebookView({
             )}
           </div>
         </div>
+
+        {/* Multi-PGN Chapter Switcher (shown only when 2+ games are in the file) */}
+        {games.length > 1 && (
+          <div
+            aria-label="Chapter selector"
+            className="flex items-center gap-2 rounded-[10px] border border-neutral-200 bg-neutral-50 p-2"
+          >
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => handleSelectGame(safeGameIndex - 1)}
+              disabled={safeGameIndex <= 0}
+              aria-label="Previous game"
+              className="px-2 shrink-0"
+            >
+              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+            </Button>
+            <div className="min-w-0 flex-1">
+              <label htmlFor="notebook-game-select" className="sr-only">
+                Active chapter or game
+              </label>
+              <select
+                id="notebook-game-select"
+                value={safeGameIndex}
+                onChange={(e) => handleSelectGame(Number(e.target.value))}
+                className="w-full h-[32px] px-2 rounded-[8px] border border-neutral-300 bg-white ds-text-meta font-semibold text-neutral-900 focus:border-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-700/20"
+              >
+                {games.map((g, idx) => {
+                  const subheading = derivePgnGameSubheading(
+                    g.headers,
+                    idx,
+                    allGameHeaders,
+                  );
+                  const eco = g.headers.ECO?.trim();
+                  return (
+                    <option key={idx} value={idx}>
+                      {idx + 1}/{games.length}: {subheading}
+                      {eco ? ` (${eco})` : ''}
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => handleSelectGame(safeGameIndex + 1)}
+              disabled={safeGameIndex >= games.length - 1}
+              aria-label="Next game"
+              className="px-2 shrink-0"
+            >
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </Button>
+          </div>
+        )}
 
         {/* Active Move Note Editor */}
         <div className="space-y-2">
@@ -893,13 +1046,15 @@ export function NotebookView({
       <NotebookSaveModal
         open={saveOpen}
         pgn={livePgn}
-        moveCount={stats.moveCount}
-        noteCount={stats.noteCount}
+        moveCount={totalStats.moveCount}
+        noteCount={totalStats.noteCount}
+        gameCount={games.length}
         defaultTitle={
           activeTitle ||
           (activeFilename ? formatTitleFromFilename(activeFilename) : '') ||
-          session.headers.Event ||
-          ''
+          (games.length > 1
+            ? deriveMultiPgnTitle(allGameHeaders)
+            : session.headers.Event || '')
         }
         folderWritable={folderWritable}
         onClose={() => setSaveOpen(false)}

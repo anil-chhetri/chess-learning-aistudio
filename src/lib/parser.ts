@@ -35,6 +35,9 @@ export interface ParsedVariation {
   valid: boolean;
   errors: string[];
   moveComments?: Record<number, string>;
+  group?: string;
+  groupMeta?: string;
+  displayName?: string;
 }
 
 export interface ParsedOpening {

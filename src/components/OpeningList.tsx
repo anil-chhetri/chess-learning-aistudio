@@ -52,6 +52,22 @@ export function OpeningList({
   const [searchInput, setSearchInput] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
 
+  const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(
+    () => new Set(),
+  );
+
+  const toggleGroup = (groupKey: string) => {
+    setCollapsedGroups((prev) => {
+      const next = new Set(prev);
+      if (next.has(groupKey)) {
+        next.delete(groupKey);
+      } else {
+        next.add(groupKey);
+      }
+      return next;
+    });
+  };
+
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setDebouncedQuery(searchInput);
@@ -150,6 +166,102 @@ export function OpeningList({
               variationStats,
             );
 
+            const hasSubgroups = variations.some((v) => Boolean(v.group));
+            const subgroups: Array<{
+              key: string;
+              title: string;
+              meta?: string;
+              items: ParsedVariation[];
+            }> = [];
+
+            if (hasSubgroups) {
+              for (const variation of variations) {
+                const groupTitle = variation.group || 'Other Lines';
+                const last = subgroups[subgroups.length - 1];
+                if (last && last.title === groupTitle) {
+                  last.items.push(variation);
+                } else {
+                  subgroups.push({
+                    key: `${entry.path}::${groupTitle}::${subgroups.length}`,
+                    title: groupTitle,
+                    meta: variation.groupMeta,
+                    items: [variation],
+                  });
+                }
+              }
+            }
+
+            const renderVariationRow = (
+              variation: ParsedVariation,
+              indented = false,
+            ) => {
+              const isVarSelected =
+                entry.path === selectedOpeningPath &&
+                variation.name === selectedVariationName;
+              const varKey = getVariationKey(entry.path, variation.name);
+              const recordedMistakes = mistakesByVariation[varKey] ?? 0;
+              const stats = variationStats[varKey];
+              const status = getVariationStatus(stats);
+              const display = formatVariationDisplay(variation);
+
+              return (
+                <button
+                  key={variation.name}
+                  type="button"
+                  disabled={!variation.valid}
+                  onClick={() => onStartVariationDrill(entry.path, variation)}
+                  aria-current={isVarSelected ? 'true' : undefined}
+                  className={`w-full text-left py-2.5 transition-colors min-h-[44px] cursor-pointer focus-visible:outline-2 focus-visible:outline-primary-700 disabled:opacity-50 disabled:cursor-not-allowed ${
+                    indented ? 'pl-5 pr-3' : 'px-3 py-3'
+                  } ${
+                    isVarSelected
+                      ? 'bg-primary-100/70 text-neutral-900'
+                      : 'hover:bg-neutral-50 text-neutral-900'
+                  }`}
+                >
+                  {/* Line 1: Bold move/name */}
+                  <div className="ds-text-body-bold text-neutral-900 whitespace-normal break-words">
+                    {display.primaryLabel}
+                  </div>
+
+                  {/* Line 2: Regular grey nickname / context */}
+                  <div className="ds-text-meta text-neutral-500 mt-0.5 whitespace-normal break-words">
+                    {display.nickname}
+                  </div>
+
+                  {/* Line 3: Quiet unboxed metadata (moves · mastery · mistakes) */}
+                  <div className="flex flex-wrap items-center gap-1.5 ds-text-meta font-mono-tabular text-neutral-500 mt-1">
+                    <span>
+                      {variation.valid
+                        ? `${variation.moves.length} moves`
+                        : 'Invalid line'}
+                    </span>
+                    {variation.valid && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-sans">
+                          <StatusBadge status={status} />
+                        </span>
+                      </>
+                    )}
+                    {recordedMistakes > 0 && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-error font-semibold">
+                          {recordedMistakes}{' '}
+                          {recordedMistakes === 1 ? 'mistake' : 'mistakes'}
+                        </span>
+                      </>
+                    )}
+                  </div>
+                </button>
+              );
+            };
+
+            const totalChapters = hasSubgroups
+              ? new Set(parsed.variations.map((v) => v.group).filter(Boolean)).size
+              : 0;
+
             return (
               <div key={entry.path} className="py-3 first:pt-1">
                 <button
@@ -188,6 +300,14 @@ export function OpeningList({
                     <span className="capitalize">
                       {parsed.playerColor || 'unset'}
                     </span>
+                    {totalChapters > 1 && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-mono-tabular">
+                          {totalChapters} chapters
+                        </span>
+                      </>
+                    )}
                     <span aria-hidden="true">·</span>
                     <span className="font-mono-tabular">
                       {summary.totalValid}{' '}
@@ -200,70 +320,66 @@ export function OpeningList({
                   </div>
                 </button>
 
-                {/* Non-truncated 3-line variation rows with Status Badge */}
-                {isOpeningExpanded && (
+                {/* Non-truncated variation rows (grouped under PGN header subheadings when multi-game) */}
+                {isOpeningExpanded && !hasSubgroups && (
                   <div className="mt-2 divide-y divide-neutral-200 border-t border-neutral-200">
-                    {variations.map((variation) => {
-                      const isVarSelected =
-                        entry.path === selectedOpeningPath &&
-                        variation.name === selectedVariationName;
-                      const varKey = getVariationKey(entry.path, variation.name);
-                      const recordedMistakes = mistakesByVariation[varKey] ?? 0;
-                      const stats = variationStats[varKey];
-                      const status = getVariationStatus(stats);
-                      const display = formatVariationDisplay(variation);
+                    {variations.map((variation) => renderVariationRow(variation))}
+                  </div>
+                )}
+
+                {isOpeningExpanded && hasSubgroups && (
+                  <div className="mt-2 border-t border-neutral-200 divide-y divide-neutral-200">
+                    {subgroups.map((group) => {
+                      const isGroupExpanded =
+                        isSearching || !collapsedGroups.has(group.key);
+                      const groupLineCount = group.items.length;
 
                       return (
-                        <button
-                          key={variation.name}
-                          type="button"
-                          disabled={!variation.valid}
-                          onClick={() =>
-                            onStartVariationDrill(entry.path, variation)
-                          }
-                          aria-current={isVarSelected ? 'true' : undefined}
-                          className={`w-full text-left px-3 py-3 transition-colors min-h-[44px] cursor-pointer focus-visible:outline-2 focus-visible:outline-primary-700 disabled:opacity-50 disabled:cursor-not-allowed ${
-                            isVarSelected
-                              ? 'bg-primary-100/70 text-neutral-900'
-                              : 'hover:bg-neutral-50 text-neutral-900'
-                          }`}
-                        >
-                          {/* Line 1: Bold move/name */}
-                          <div className="ds-text-body-bold text-neutral-900 whitespace-normal break-words">
-                            {display.primaryLabel}
-                          </div>
+                        <div key={group.key}>
+                          <button
+                            type="button"
+                            aria-expanded={isGroupExpanded}
+                            onClick={() => toggleGroup(group.key)}
+                            className="w-full text-left px-3 py-2 bg-neutral-50/80 hover:bg-neutral-100/80 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-primary-700"
+                          >
+                            <div className="flex items-start justify-between gap-2">
+                              <span className="ds-text-label text-neutral-800 whitespace-normal break-words leading-snug">
+                                {group.title}
+                              </span>
+                              {isGroupExpanded ? (
+                                <ChevronDown
+                                  className="w-3.5 h-3.5 text-neutral-500 shrink-0 mt-0.5"
+                                  aria-hidden="true"
+                                />
+                              ) : (
+                                <ChevronRight
+                                  className="w-3.5 h-3.5 text-neutral-500 shrink-0 mt-0.5"
+                                  aria-hidden="true"
+                                />
+                              )}
+                            </div>
+                            <div className="flex flex-wrap items-center gap-1.5 ds-text-meta font-mono-tabular text-neutral-500 mt-0.5">
+                              {group.meta && (
+                                <>
+                                  <span>{group.meta}</span>
+                                  <span aria-hidden="true">·</span>
+                                </>
+                              )}
+                              <span>
+                                {groupLineCount}{' '}
+                                {groupLineCount === 1 ? 'line' : 'lines'}
+                              </span>
+                            </div>
+                          </button>
 
-                          {/* Line 2: Regular grey nickname / context */}
-                          <div className="ds-text-meta text-neutral-500 mt-0.5 whitespace-normal break-words">
-                            {display.nickname}
-                          </div>
-
-                          {/* Line 3: Quiet unboxed metadata (moves · mastery · mistakes) */}
-                          <div className="flex flex-wrap items-center gap-1.5 ds-text-meta font-mono-tabular text-neutral-500 mt-1">
-                            <span>
-                              {variation.valid
-                                ? `${variation.moves.length} moves`
-                                : 'Invalid line'}
-                            </span>
-                            {variation.valid && (
-                              <>
-                                <span aria-hidden="true">·</span>
-                                <span className="font-sans">
-                                  <StatusBadge status={status} />
-                                </span>
-                              </>
-                            )}
-                            {recordedMistakes > 0 && (
-                              <>
-                                <span aria-hidden="true">·</span>
-                                <span className="text-error font-semibold">
-                                  {recordedMistakes}{' '}
-                                  {recordedMistakes === 1 ? 'mistake' : 'mistakes'}
-                                </span>
-                              </>
-                            )}
-                          </div>
-                        </button>
+                          {isGroupExpanded && (
+                            <div className="divide-y divide-neutral-200 border-t border-neutral-200">
+                              {group.items.map((variation) =>
+                                renderVariationRow(variation, true),
+                              )}
+                            </div>
+                          )}
+                        </div>
                       );
                     })}
                   </div>

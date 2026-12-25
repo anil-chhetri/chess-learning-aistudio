@@ -19,6 +19,7 @@ export function NotebookImportModal({
   const [pgnText, setPgnText] = useState('');
   const [error, setError] = useState<string | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -72,7 +73,7 @@ export function NotebookImportModal({
               Import PGN
             </h2>
             <p className="ds-text-meta text-neutral-500 mt-0.5">
-              Paste a game or opening with optional {'{comments}'}, nested (variations), or a FEN header.
+              Paste or load one or more games in a single PGN with {'{comments}'}, nested (variations), or FEN headers.
             </p>
           </div>
           <button
@@ -93,16 +94,46 @@ export function NotebookImportModal({
             >
               PGN text
             </label>
-            <button
-              type="button"
-              onClick={() => {
-                setPgnText(EXAMPLE_PGN);
-                setError(null);
-              }}
-              className="ds-text-meta font-semibold text-primary-700 hover:underline cursor-pointer"
-            >
-              Load example
-            </button>
+            <div className="flex items-center gap-3">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".pgn,.txt,application/x-chess-pgn,text/plain"
+                className="hidden"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  e.target.value = '';
+                  if (!file) return;
+                  const reader = new FileReader();
+                  reader.onload = () => {
+                    const text = typeof reader.result === 'string' ? reader.result : '';
+                    setPgnText(text);
+                    setError(null);
+                  };
+                  reader.onerror = () => {
+                    setError('Could not read the selected file.');
+                  };
+                  reader.readAsText(file);
+                }}
+              />
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="ds-text-meta font-semibold text-primary-700 hover:underline cursor-pointer"
+              >
+                Choose .pgn file
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setPgnText(EXAMPLE_PGN);
+                  setError(null);
+                }}
+                className="ds-text-meta font-semibold text-primary-700 hover:underline cursor-pointer"
+              >
+                Load example
+              </button>
+            </div>
           </div>
           <textarea
             ref={textareaRef}

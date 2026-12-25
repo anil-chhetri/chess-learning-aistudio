@@ -107,6 +107,14 @@ export function SavedPgnPanel({
                           {entry.title}
                         </div>
                         <div className="flex flex-wrap items-center gap-1.5 ds-text-meta text-neutral-500 mt-0.5 font-mono-tabular">
+                          {(entry.gameCount ?? 1) > 1 && (
+                            <>
+                              <span className="font-semibold text-primary-700">
+                                {entry.gameCount} games
+                              </span>
+                              <span aria-hidden="true">·</span>
+                            </>
+                          )}
                           <span>
                             {entry.moveCount}{' '}
                             {entry.moveCount === 1 ? 'move' : 'moves'}

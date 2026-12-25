@@ -17,7 +17,7 @@ const MOVE_NOTATION_RE = /(\d+\.{1,3}\s*[A-Za-z0-9+=#-]+(?:\s+\d+\.{1,3}\s*[A-Za
 export function formatVariationDisplay(
   variation: ParsedVariation,
 ): VariationCardDisplay {
-  const rawName = variation.name.trim();
+  const rawName = (variation.displayName || variation.name).trim();
   const moveMatch = rawName.match(MOVE_NOTATION_RE);
 
   if (moveMatch) {
@@ -92,6 +92,9 @@ export function filterOpeningsByQuery(
       const formatted = formatVariationDisplay(variation);
       return (
         variation.name.toLowerCase().includes(query) ||
+        (variation.displayName?.toLowerCase().includes(query) ?? false) ||
+        (variation.group?.toLowerCase().includes(query) ?? false) ||
+        (variation.groupMeta?.toLowerCase().includes(query) ?? false) ||
         variation.eco.toLowerCase().includes(query) ||
         formatted.primaryLabel.toLowerCase().includes(query) ||
         formatted.nickname.toLowerCase().includes(query)
